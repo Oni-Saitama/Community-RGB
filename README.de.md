@@ -35,31 +35,6 @@ Wenn du ihm vertraust, klicke auf **Weitere Informationen** und dann auf **Trotz
 
 Entfernen geht wie bei jedem Programm über die Windows-Einstellungen, Installierte Apps.
 
-## Geräte
-
-| Geräte | Geprüft |
-|---|---|
-| Corsair K70 LUX RGB, Sabre RGB Pro und Vengeance RGB (DDR4), ASUS ROG Strix Z370-E mit seinen LED-Anschlüssen, MSI RTX 3080 Ti Gaming X Trio, MCHOSE V9 Pro | ja |
-| Tastaturen, Mäuse, Mauspads und Zubehör von Razer, Corsair, Logitech, SteelSeries und HyperX | noch nicht |
-| 718 NVIDIA-Karten von ASUS, Colorful, EVGA, Gainward, Gigabyte, MSI, Palit und PNY | noch nicht |
-| 140 AMD-Karten von ASRock, ASUS, Gigabyte, MSI, PowerColor und Sapphire, dazu die Intel Arc A770 | noch nicht |
-| Mainboards von ASUS, MSI, Gigabyte und ASRock | noch nicht |
-| RAM von Corsair, G.Skill, ADATA, Klevv, Team Group, Crucial, Kingston, HyperX, Patriot und Gigabyte | noch nicht |
-| Akkustand von Funk-Headsets von SteelSeries, Corsair, HyperX und Logitech | noch nicht |
-| USB-Geräte mit dem Windows-Standard „Dynamische Beleuchtung“ | noch nicht |
-
-Nicht jedes Modell dieser Hersteller ist dabei. Die ganze Liste steht im Ordner [`geraete`](geraete).
-
-## Kann etwas kaputtgehen?
-
-Das ist unwahrscheinlich, aber bei ungeprüften Geräten kann es niemand ausschließen.
-
-- Ungeprüfte Geräte bekommen keine Lichtbefehle, bis du auf **Ausprobieren** klickst.
-- Bei Mainboard, RAM und Grafikkarte spricht das Programm nur bekannte Modelle an, und nur, wenn der Beleuchtungschip antwortet.
-- Friert der PC in der ersten Minute nach dem Ausprobieren oder nach einer Änderung ein, schaltet das Programm das Gerät
-  beim nächsten Start ab.
-- Lüfter, Takt und Spannung fasst es nicht an.
-
 ## Dein Gerät fehlt oder ist ungeprüft?
 
 ![Anleitung für fehlende Geräte](docs/geraet-fehlt.png)

@@ -35,30 +35,6 @@ The program is not signed yet, so Windows may show a blue warning. Only download
 
 To uninstall, use Installed apps in the Windows settings, as for any other program.
 
-## Devices
-
-| Devices | Tested |
-|---|---|
-| Corsair K70 LUX RGB, Sabre RGB Pro and Vengeance RGB (DDR4), ASUS ROG Strix Z370-E and its LED connectors, MSI RTX 3080 Ti Gaming X Trio, MCHOSE V9 Pro | yes |
-| Keyboards, mice, mouse mats and accessories from Razer, Corsair, Logitech, SteelSeries and HyperX | not yet |
-| 718 NVIDIA cards from ASUS, Colorful, EVGA, Gainward, Gigabyte, MSI, Palit and PNY | not yet |
-| 140 AMD cards from ASRock, ASUS, Gigabyte, MSI, PowerColor and Sapphire, and the Intel Arc A770 | not yet |
-| Mainboards from ASUS, MSI, Gigabyte and ASRock | not yet |
-| RAM from Corsair, G.Skill, ADATA, Klevv, Team Group, Crucial, Kingston, HyperX, Patriot and Gigabyte | not yet |
-| Battery level of wireless headsets from SteelSeries, Corsair, HyperX and Logitech | not yet |
-| USB devices with the Windows standard "Dynamic Lighting" | not yet |
-
-Not every model of these makers is included. The full list is in the folder [`geraete`](geraete).
-
-## Can it damage something?
-
-That is unlikely, but nobody can rule it out for untested devices.
-
-- Untested devices get no lighting commands until you click **Try it**.
-- On mainboards, RAM and graphics cards it only talks to known models, and only if the lighting chip answers.
-- If the PC freezes within a minute after trying a device or changing it, the program switches that device off at the next start.
-- It does not touch fans, clock speeds or voltages.
-
 ## Your device is missing or untested?
 
 ![Guide for missing devices](docs/missing-device.png)
