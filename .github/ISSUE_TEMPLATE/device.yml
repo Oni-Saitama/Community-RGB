@@ -29,11 +29,12 @@ body:
     attributes:
       label: What happens after "Try it"? / Was passiert nach „Ausprobieren“?
       options:
+        # GitHub wählt die erste Antwort vor, sie darf also kein Erfolg sein
+        - I could not try it / Ich konnte es nicht ausprobieren
         - Everything lights up in the right colours / Alles leuchtet in den richtigen Farben
         - Wrong colours or only some LEDs / Falsche Farben oder nur ein Teil leuchtet
         - Nothing happens / Es passiert nichts
         - The PC froze or crashed / Der PC ist eingefroren oder abgestürzt
-        - I could not try it / Ich konnte es nicht ausprobieren
     validations:
       required: true
   - type: textarea
