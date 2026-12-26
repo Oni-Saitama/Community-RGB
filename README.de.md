@@ -35,6 +35,22 @@ Wenn du ihm vertraust, klicke auf **Weitere Informationen** und dann auf **Trotz
 
 Entfernen geht wie bei jedem Programm über die Windows-Einstellungen, Installierte Apps.
 
+## Geräte
+
+| Komponente | Getestet mit |
+|---|---|
+| Tastaturen | Corsair K70 LUX RGB |
+| Mäuse | Corsair Sabre RGB Pro |
+| Mainboards | ASUS ROG Strix Z370-E |
+| LED-Strips | Anschlüsse am ASUS ROG Strix Z370-E |
+| RAM | Corsair Vengeance RGB (DDR4) |
+| NVIDIA-Grafikkarten | MSI RTX 3080 Ti Gaming X Trio |
+| AMD- und Intel-Grafikkarten | noch nicht getestet |
+| Headsets | MCHOSE V9 Pro |
+| Mauspads und Zubehör | noch nicht getestet |
+
+Alle anderen Modelle sind noch nicht getestet. Die ganze Liste steht im Ordner [`geraete`](geraete).
+
 ## Dein Gerät fehlt oder ist ungeprüft?
 
 ![Anleitung für fehlende Geräte](docs/geraet-fehlt.png)

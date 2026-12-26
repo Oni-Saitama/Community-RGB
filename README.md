@@ -35,6 +35,22 @@ The program is not signed yet, so Windows may show a blue warning. Only download
 
 To uninstall, use Installed apps in the Windows settings, as for any other program.
 
+## Devices
+
+| Component | Tested with |
+|---|---|
+| Keyboards | Corsair K70 LUX RGB |
+| Mice | Corsair Sabre RGB Pro |
+| Mainboards | ASUS ROG Strix Z370-E |
+| LED strips | connectors of the ASUS ROG Strix Z370-E |
+| RAM | Corsair Vengeance RGB (DDR4) |
+| NVIDIA graphics cards | MSI RTX 3080 Ti Gaming X Trio |
+| AMD and Intel graphics cards | not tested yet |
+| Headsets | MCHOSE V9 Pro |
+| Mouse mats and accessories | not tested yet |
+
+All other models are not tested yet. The full list is in the folder [`geraete`](geraete).
+
 ## Your device is missing or untested?
 
 ![Guide for missing devices](docs/missing-device.png)
