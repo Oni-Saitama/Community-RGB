@@ -1,0 +1,702 @@
+import { Palette } from "std-widgets.slint";
+import { Theme, Icon, Label, Dim, Card, Press, Button, IconButton, Toggle, VolumeSlider } from "theme.slint";
+import { Seite, Karte, Schritt, Zeile, Regler, Wahl, Zahl, Band, Leiste, Tastatur, TasteBild, Farbkreis } from "teile.slint";
+export { Theme, TasteBild }
+
+export struct GeraetZeile { id: string, titel: string, name: string, symbol: string, verbunden: bool, wartet: bool, text: string, licht: bool }
+// Neun Farben von links nach rechts. Slint nimmt fertige Verläufe aus Rust nicht an
+export struct Muster { a: color, b: color, c: color, d: color, e: color, f: color, g: color, h: color, i: color }
+export struct Ebene { name: string, art: string, muster: Muster, gewaehlt: bool, hoch: bool, runter: bool, weg: bool }
+export struct Effektkachel { name: string, muster: Muster, gewaehlt: bool }
+export struct LichtBild {
+    bunt: bool, bewegt: bool, dunkel: bool, ebene: bool, hell: int, tempo: int, farbe: color, hex: string, x: float, y: float,
+}
+export struct GeraetBild {
+    id: string, titel: string, unter: string, verbunden: bool, hinweis: string, hilfe: bool, ungeprueft: bool, wartet: bool, heikel: bool, eigen: bool, abgestuerzt: bool,
+    licht: bool, ebenen: bool, im-chip: bool, speichern: bool, pc-aus: bool, tastatur: bool, breite: float, hoehe: float,
+    hz-texte: [string], hz: int, hz-schnell: bool, dpi: bool, akku: bool, schlaeft: bool, laedt: bool, prozent: int,
+    klang-texte: [string], klang: int, klang-text: string, ton: bool, eq: bool,
+}
+export struct DpiZeile { wert: int, aktiv: bool }
+export struct Tonwerte { hoerer: int, mikro: int, hat-mikro: bool, stumm: bool, standard: bool, eq-an: bool, vorlage: int }
+// Ein Schalter, dazu Regler oder Auswahl, die nur eingeschaltet sichtbar sind
+export struct Tonzeile { nr: int, titel: string, text: string, an: bool, staerke: int, bis: int, texte: [string], wahl: int, texte2: [string], wahl2: int }
+export struct Treiberzeile { name: string, wozu: string, stand: string, gut: bool, noetig: bool, knopf: string, link: string }
+export struct Konflikt { name: string, stand: string, gefunden: bool, rat: string, warnung: string, schritte: string, knopf: string, link: string, offen: bool, apps: bool }
+// Ein Gerät, das noch keiner kennt
+export struct Fehlend { name: string, text: string }
+export struct Fehlt { wahl: int, intern: bool, text: string, gut: bool, kopiert: bool, geraet: string, datei: string, bekannt: string, trotzdem: bool }
+export struct Allgemein { an: bool, gemeinsam: bool, mainboard-aus: bool, alles-aus: bool, ruhe: bool, ruhe-hell: int, sprache: int }
+
+// Alles, was das Fenster zeigt und melden kann. Gefüllt und beantwortet in src/bin/app
+export global Api {
+    in-out property <string> seite: "uebersicht";
+    in property <bool> dienst: true;
+    in property <bool> eingerichtet: true;
+    in property <bool> beschaeftigt;
+    in property <string> fuss;
+    in property <string> version;
+    in property <string> uebersicht-text;
+    in property <bool> alle-da;
+    in property <[GeraetZeile]> geraete;
+    in property <[[color]]> leisten;
+    in property <GeraetBild> geraet;
+    in property <[color]> leiste;
+    in property <[TasteBild]> tasten;
+    in property <[color]> tastenfarben;
+    in property <Allgemein> allgemein;
+    in property <image> farbkreis;
+    in property <[color]> palette;
+    in property <LichtBild> licht;
+    in property <[Ebene]> ebenen;
+    in property <bool> ebene-frei;
+    in property <[Effektkachel]> effekte;
+    in property <[DpiZeile]> dpi;
+    in property <[int]> anschluesse;
+    in property <Tonwerte> ton;
+    in property <[int]> eq;
+    in property <[string]> baender;
+    in property <[string]> vorlagen;
+    in property <[string]> sprachen;
+    in property <[Tonzeile]> klang-zeilen;
+    in property <[Tonzeile]> raum-zeilen;
+    in property <[Tonzeile]> mikro-zeilen;
+    in property <[Treiberzeile]> treiber;
+    in property <[Konflikt]> konflikte;
+    in property <int> konflikte-gefunden;
+    in property <string> kann-liste;
+    in property <[Fehlend]> fehlende;
+    in-out property <Fehlt> fehlt;
+    in property <string> fehlt-prompt;
+    in property <string> formular;
+
+    callback oeffne(string);
+    callback einrichten();
+    callback schalter(string, bool);
+    callback ruhe-hell(int);
+    callback sprache(int);
+    callback ebene(string, int);
+    callback effekt(int);
+    callback hell(int);
+    callback tempo(int);
+    callback kreis(float, float);
+    callback farbe(color);
+    callback hex(string);
+    callback speichern();
+    callback hz(int);
+    callback dpi-aktion(string, int, int);
+    callback anschluss(int, int);
+    callback erlaube(bool);
+    callback klang(int);
+    callback ton-aktion(string, int);
+    callback band(int, int);
+    callback ton-schalter(int, bool);
+    callback ton-staerke(int, int);
+    callback ton-wahl(int, int, int);
+    callback link(string);
+    callback konflikt(int);
+    callback neu-suchen();
+    callback fehlt-suchen();
+    callback fehlt-waehle(int);
+    callback fehlt-einfuegen(string);
+    callback fehlt-speichern();
+    callback geraet-weg();
+}
+
+component Streifen inherits Rectangle {
+    in property <Muster> m;
+    background: @linear-gradient(90deg, m.a 0.0%, m.b 12.5%, m.c 25.0%, m.d 37.5%, m.e 50.0%, m.f 62.5%, m.g 75.0%, m.h 87.5%, m.i 100.0%);
+}
+
+component Eintrag inherits Rectangle {
+    in property <string> seite;
+    in property <string> symbol;
+    in property <string> text;
+    in property <int> zahl;
+    in property <bool> blass;
+    property <bool> aktiv: Api.seite == seite;
+    height: 40px;
+    border-radius: 10px;
+    background: aktiv ? Theme.card : p.hovered ? Theme.hover : transparent;
+    accessible-role: tab;
+    accessible-label: text;
+    accessible-item-selected: aktiv;
+    accessible-action-default => { Api.oeffne(root.seite); }
+    HorizontalLayout {
+        padding-left: 14px; padding-right: 12px; spacing: 14px;
+        opacity: root.blass ? 0.5 : 1;
+        Icon { text: root.symbol; color: root.aktiv ? Theme.accent-text : Theme.dim; font-size: 17px; width: 20px; }
+        Label { text: root.text; font-weight: root.aktiv ? 600 : 400; horizontal-stretch: 1; overflow: elide; accessible-role: none; }
+        if root.zahl > 0: VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 22px; height: 22px; border-radius: 11px; background: Theme.accent;
+                Text { text: root.zahl; color: Theme.on-accent; font-size: 12px; font-weight: 600; }
+            }
+        }
+    }
+    p := Press { clicked => { Api.oeffne(root.seite); } }
+}
+
+component Abschnitt inherits HorizontalLayout {
+    in property <string> text;
+    padding-left: 14px; padding-top: 16px; padding-bottom: 6px;
+    Text { text: root.text; color: Theme.accent-text; font-size: 12px; font-weight: 600; }
+}
+
+component Seitenleiste inherits Rectangle {
+    width: 248px;
+    border-radius: 18px;
+    background: Theme.panel;
+    VerticalLayout {
+        padding: 12px; spacing: 2px;
+        Eintrag { seite: "uebersicht"; symbol: "\u{E80F}"; text: @tr("Übersicht"); }
+        if Api.geraete.length > 0: Abschnitt { text: @tr("Geräte"); }
+        for g in Api.geraete: Eintrag { seite: g.id; symbol: g.symbol; text: g.titel; blass: !g.verbunden; }
+        Abschnitt { text: @tr("Programm"); }
+        Eintrag { seite: "einstellungen"; symbol: "\u{E713}"; text: @tr("Einstellungen"); }
+        Eintrag { seite: "hilfe"; symbol: "\u{E896}"; text: @tr("Treiber und Hilfe"); zahl: Api.konflikte-gefunden; }
+        Eintrag { seite: "beisteuern"; symbol: "\u{E710}"; text: @tr("Gerät fehlt?"); }
+        Rectangle { vertical-stretch: 1; }
+        Card {
+            height: 92px;
+            VerticalLayout {
+                padding: 16px; spacing: 10px;
+                Zeile { titel: @tr("Beleuchtung"); Toggle { on: Api.allgemein.an; label: @tr("Beleuchtung"); with-text: false; toggled(v) => { Api.schalter("an", v); } } }
+                HorizontalLayout {
+                    spacing: 8px;
+                    VerticalLayout { alignment: center; Rectangle { width: 8px; height: 8px; border-radius: 4px; background: Api.dienst ? Theme.good : Theme.critical; } }
+                    Dim { text: Api.fuss; horizontal-stretch: 1; overflow: elide; }
+                }
+            }
+        }
+    }
+}
+
+// Erscheint, solange der Hintergrunddienst fehlt
+component Einrichten inherits Rectangle {
+    border-radius: 14px;
+    background: Theme.accent-soft;
+    HorizontalLayout {
+        padding: 18px; spacing: 16px;
+        Icon { text: "\u{E946}"; font-size: 22px; color: Theme.accent-text; }
+        VerticalLayout {
+            alignment: center; spacing: 2px; horizontal-stretch: 1;
+            Label { text: Api.eingerichtet ? @tr("Der Hintergrunddienst läuft nicht") : @tr("Noch ein Schritt: Community RGB einrichten"); font-weight: 600; }
+            Dim {
+                wrap: word-wrap; color: Theme.text;
+                text: Api.eingerichtet ? @tr("Ohne ihn lassen sich die Geräte nicht steuern.")
+                    : @tr("Richtet einen kleinen Dienst ein, der deine Geräte auch ohne offenes Fenster steuert. Windows fragt dafür nach Adminrechten.");
+            }
+        }
+        VerticalLayout { alignment: center; Button { text: Api.eingerichtet ? @tr("Starten") : @tr("Einrichten"); primary: true; enabled: !Api.beschaeftigt; clicked => { Api.einrichten(); } } }
+    }
+}
+
+component Editor inherits HorizontalLayout {
+    property <LichtBild> l: Api.licht;
+    spacing: 14px;
+    Karte {
+        titel: @tr("Effekt");
+        horizontal-stretch: 5;
+        width: (root.width - 14px) * 0.58;
+        kacheln := Rectangle {
+            property <length> b: (self.width - 20px) / 3;
+            height: ceil(Api.effekte.length / 3) * 70px - 10px;
+            for e[i] in Api.effekte: Rectangle {
+                x: mod(i, 3) * (kacheln.b + 10px); y: floor(i / 3) * 70px;
+                width: kacheln.b; height: 60px; border-radius: 10px;
+                background: ep.hovered ? Theme.track : Theme.hover;
+                border-width: e.gewaehlt ? 2px : 0px; border-color: Theme.accent;
+                accessible-role: radio-button; accessible-label: e.name; accessible-checked: e.gewaehlt;
+                accessible-action-default => { Api.effekt(i); }
+                Streifen { x: 12px; y: 13px; width: parent.width - 24px; height: 8px; border-radius: 4px; m: e.muster; }
+                Text { x: 12px; y: 30px; text: e.name; color: Theme.text; font-size: 13px; font-weight: e.gewaehlt ? 600 : 400; accessible-role: none; }
+                ep := Press { clicked => { Api.effekt(i); } }
+            }
+        }
+        Regler { titel: root.l.ebene ? @tr("Deckkraft") : @tr("Helligkeit"); von: 5; wert: root.l.hell; neu(v) => { Api.hell(v); } }
+        if root.l.bewegt: Regler { titel: @tr("Tempo"); wert: root.l.tempo; neu(v) => { Api.tempo(v); } }
+    }
+    Karte {
+        titel: @tr("Farbe");
+        horizontal-stretch: 4;
+        VerticalLayout {
+            spacing: 14px;
+            HorizontalLayout {
+                alignment: center;
+                Farbkreis { bild: Api.farbkreis; farbe: root.l.farbe; x-lage: root.l.x; y-lage: root.l.y; enabled: !root.l.bunt && !root.l.dunkel; gewaehlt(x, y) => { Api.kreis(x, y); } }
+            }
+            HorizontalLayout {
+                alignment: center; spacing: 7px;
+                opacity: root.l.bunt || root.l.dunkel ? 0.35 : 1;
+                for f in Api.palette: Rectangle {
+                    width: 24px; height: 24px; border-radius: 12px; background: f; border-width: 1px; border-color: Theme.track;
+                    accessible-role: button; accessible-label: @tr("Farbe");
+                    Press { radius: 12px; enabled: !root.l.bunt && !root.l.dunkel; clicked => { Api.farbe(f); } }
+                }
+            }
+            if root.l.bunt || root.l.dunkel: Dim { text: root.l.dunkel ? @tr("Dieser Effekt leuchtet nicht.") : @tr("Dieser Effekt nutzt alle Farben."); horizontal-alignment: center; }
+            if !root.l.bunt && !root.l.dunkel: HorizontalLayout {
+                alignment: center; spacing: 10px;
+                Label { text: @tr("Farbcode"); }
+                Rectangle {
+                    width: 96px; height: 34px; border-radius: 10px; background: Theme.content;
+                    border-width: code.has-focus ? 2px : 1px; border-color: code.has-focus ? Theme.accent : Theme.line;
+                    code := TextInput {
+                        property <string> jetzt: root.l.hex;
+                        changed jetzt => { if (!self.has-focus) { self.text = self.jetzt; } }
+                        x: 6px; width: parent.width - 12px; height: 100%;
+                        text: root.l.hex; color: Theme.text; font-size: 14px; single-line: true;
+                        selection-background-color: Theme.accent; selection-foreground-color: Theme.on-accent;
+                        horizontal-alignment: center; vertical-alignment: center;
+                        accessible-role: text-input; accessible-label: @tr("Farbcode");
+                        accepted => { Api.hex(self.text); }
+                    }
+                }
+            }
+        }
+    }
+}
+
+component Ebenen inherits Karte {
+    titel: @tr("Effekte übereinander");
+    VerticalLayout {
+        spacing: 8px;
+        // Der oberste Effekt steht oben
+        for e[i] in Api.ebenen: HorizontalLayout {
+            spacing: 6px;
+            Rectangle {
+                horizontal-stretch: 1; height: 44px; border-radius: 10px;
+                background: p.hovered ? Theme.track : Theme.hover; border-width: e.gewaehlt ? 2px : 0px; border-color: Theme.accent;
+                accessible-role: radio-button; accessible-label: e.name + ", " + e.art; accessible-checked: e.gewaehlt;
+                accessible-action-default => { Api.ebene("waehle", i); }
+                HorizontalLayout {
+                    padding-left: 14px; padding-right: 14px; spacing: 14px;
+                    VerticalLayout { alignment: center; Streifen { width: 72px; height: 10px; border-radius: 5px; m: e.muster; } }
+                    Label { text: e.name; accessible-role: none; }
+                    Dim { text: e.art; horizontal-stretch: 1; }
+                }
+                p := Press { clicked => { Api.ebene("waehle", i); } }
+            }
+            if e.weg: VerticalLayout { alignment: center; IconButton { icon: "\u{E74A}"; tip: @tr("Nach oben"); enabled: e.hoch; clicked => { Api.ebene("hoch", i); } } }
+            if e.weg: VerticalLayout { alignment: center; IconButton { icon: "\u{E74B}"; tip: @tr("Nach unten"); enabled: e.runter; clicked => { Api.ebene("runter", i); } } }
+            if e.weg: VerticalLayout { alignment: center; IconButton { icon: "\u{E74D}"; tip: @tr("Entfernen"); clicked => { Api.ebene("weg", i); } } }
+        }
+        HorizontalLayout { alignment: start; padding-top: 4px; Button { icon: "\u{E710}"; text: @tr("Effekt darüberlegen"); enabled: Api.ebene-frei; clicked => { Api.ebene("neu", 0); } } }
+    }
+}
+
+component Uebersicht inherits Seite {
+    titel: @tr("Übersicht");
+    unter: Api.uebersicht-text;
+    punkt: true;
+    gut: Api.alle-da;
+    if !Api.dienst: Einrichten { }
+    if Api.konflikte-gefunden > 0: Karte {
+        Zeile {
+            titel: Api.konflikte-gefunden == 1 ? @tr("Ein anderes Programm steuert deine Geräte mit") : @tr("{} andere Programme steuern deine Geräte mit", Api.konflikte-gefunden);
+            text: @tr("Dann flackert es oder Farben springen zurück. Die Hilfe zeigt Schritt für Schritt, was du tun kannst.");
+            Button { text: @tr("Ansehen"); clicked => { Api.oeffne("hilfe"); } }
+        }
+    }
+    raster := Rectangle {
+        property <int> spalten: self.width > 760px ? 3 : 2;
+        property <length> b: (self.width - (spalten - 1) * 14px) / spalten;
+        height: ceil(Api.geraete.length / spalten) * 160px - (Api.geraete.length > 0 ? 14px : 0px);
+        for g[i] in Api.geraete: Card {
+            x: mod(i, raster.spalten) * (raster.b + 14px); y: floor(i / raster.spalten) * 160px;
+            width: raster.b; height: 146px;
+            background: kp.hovered ? Theme.card.mix(Theme.accent, 0.94) : Theme.card;
+            accessible-role: button; accessible-label: g.titel + ", " + g.text;
+            accessible-action-default => { Api.oeffne(g.id); }
+            VerticalLayout {
+                padding: 18px; spacing: 12px;
+                HorizontalLayout {
+                    spacing: 8px;
+                    VerticalLayout {
+                        horizontal-stretch: 1; spacing: 2px;
+                        Text { text: g.titel; color: Theme.text; font-size: 15px; font-weight: 600; accessible-role: none; }
+                        Dim { text: g.name; overflow: elide; accessible-role: none; }
+                    }
+                    Icon { text: g.symbol; font-size: 20px; color: Theme.dim; }
+                }
+                if g.licht: Leiste { farben: Api.leisten[i]; opacity: g.verbunden ? 1 : 0.2; }
+                if !g.licht: Rectangle { height: 22px; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    VerticalLayout { alignment: center; Rectangle { width: 7px; height: 7px; border-radius: 3.5px; background: g.verbunden ? Theme.good : g.wartet ? Theme.dim : Theme.critical; } }
+                    Dim { text: g.text; horizontal-stretch: 1; overflow: elide; accessible-role: none; }
+                }
+            }
+            kp := Press { radius: 14px; clicked => { Api.oeffne(g.id); } }
+        }
+    }
+    if Api.geraete.length > 0: Karte {
+        Zeile { titel: @tr("Alle Geräte gleich"); text: @tr("Eine Farbe und ein Effekt für alles"); Toggle { on: Api.allgemein.gemeinsam; label: @tr("Alle Geräte gleich"); toggled(v) => { Api.schalter("gemeinsam", v); } } }
+    }
+    if Api.allgemein.gemeinsam && Api.geraete.length > 0: Editor { }
+}
+
+component Dpi inherits Karte {
+    titel: @tr("Empfindlichkeit");
+    Dim { text: @tr("Die DPI-Taste an der Maus schaltet diese Stufen der Reihe nach durch."); wrap: word-wrap; }
+    for d[i] in Api.dpi: HorizontalLayout {
+        spacing: 14px;
+        Rectangle {
+            width: 120px; height: 36px; border-radius: 10px;
+            background: d.aktiv ? Theme.accent : dp.hovered ? Theme.track : Theme.hover;
+            accessible-role: radio-button; accessible-label: @tr("Stufe {}", i + 1); accessible-checked: d.aktiv;
+            accessible-action-default => { Api.dpi-aktion("waehle", i, 0); }
+            Text { text: @tr("Stufe {}", i + 1); font-size: 14px; color: d.aktiv ? Theme.on-accent : Theme.text; accessible-role: none; }
+            dp := Press { clicked => { Api.dpi-aktion("waehle", i, 0); } }
+        }
+        VerticalLayout { alignment: center; horizontal-stretch: 1; VolumeSlider { minimum: 1; maximum: 128; step: 1; value: d.wert / 50; label: @tr("DPI Stufe {}", i + 1); moved(v) => { Api.dpi-aktion("wert", i, v * 50); } } }
+        Zahl { wert: d.wert; von: 100; bis: 18000; schritt: 50; label: @tr("DPI Stufe {}", i + 1); neu(v) => { Api.dpi-aktion("wert", i, v); } }
+        IconButton { icon: "\u{E74D}"; tip: @tr("Stufe {} entfernen", i + 1); enabled: Api.dpi.length > 1; clicked => { Api.dpi-aktion("weg", i, 0); } }
+    }
+    HorizontalLayout { alignment: start; Button { icon: "\u{E710}"; text: @tr("Stufe hinzufügen"); enabled: Api.dpi.length < 6; clicked => { Api.dpi-aktion("neu", 0, 0); } } }
+}
+
+component Tonkarte inherits Karte {
+    in property <[Tonzeile]> zeilen;
+    for t in root.zeilen: VerticalLayout {
+        spacing: 8px;
+        Zeile { titel: t.titel; text: t.text; Toggle { on: t.an; label: t.titel; with-text: false; toggled(v) => { Api.ton-schalter(t.nr, v); } } }
+        if t.an && t.bis > 0: Regler { titel: @tr("Stärke"); von: 1; bis: t.bis; einheit: ""; wert: t.staerke; neu(v) => { Api.ton-staerke(t.nr, v); } }
+        if t.an && t.texte.length > 0: Wahl { texte: t.texte; wahl: t.wahl; label: t.titel; neu(v) => { Api.ton-wahl(t.nr, 0, v); } }
+        if t.an && t.texte2.length > 0: Wahl { texte: t.texte2; wahl: t.wahl2; label: t.titel; neu(v) => { Api.ton-wahl(t.nr, 1, v); } }
+    }
+}
+
+component Headset inherits VerticalLayout {
+    property <GeraetBild> g: Api.geraet;
+    spacing: 14px;
+    if g.akku: HorizontalLayout {
+        spacing: 14px;
+        Karte {
+            titel: @tr("Akku");
+            width: (root.width - 14px) / 2;
+            Text { text: g.schlaeft ? @tr("Ausgeschaltet") : g.laedt ? @tr("Lädt") : g.prozent + " %"; color: Theme.text; font-size: 26px; font-weight: 600; }
+            if !g.schlaeft && !g.laedt: balken := Rectangle {
+                height: 8px; border-radius: 4px; background: Theme.track;
+                Rectangle { x: 0; width: parent.width * g.prozent / 100; border-radius: 4px; background: g.prozent <= 20 ? Theme.critical : Theme.good; }
+            }
+            Dim { wrap: word-wrap; text: g.schlaeft ? g.klang-texte.length > 0 ? @tr("Schalte das Headset ein und stelle es auf Funk (2,4 GHz).") : @tr("Schalte das Gerät ein. Der Stand erscheint nach spätestens einer Minute.") : g.laedt ? @tr("Den genauen Stand gibt es erst ohne Kabel.") : g.klang-texte.length > 0 ? @tr("Das Headset meldet nur 10-Prozent-Schritte.") : ""; }
+        }
+        if g.klang-texte.length > 0: Karte {
+            titel: @tr("Klangmodus");
+            Wahl { texte: g.klang-texte; wahl: g.klang; label: @tr("Klangmodus"); neu(v) => { Api.klang(v); } }
+            if g.klang-text != "": Label { text: g.klang-text; wrap: word-wrap; }
+            Dim { text: @tr("Wird im Headset gespeichert."); }
+        }
+    }
+    if g.ton: Karte {
+        titel: @tr("Lautstärke");
+        Regler { titel: @tr("Kopfhörer"); wert: Api.ton.hoerer; neu(v) => { Api.ton-aktion("hoerer", v); } }
+        if Api.ton.hat-mikro: Regler { titel: @tr("Mikrofon"); wert: Api.ton.mikro; neu(v) => { Api.ton-aktion("mikro", v); } }
+        if Api.ton.hat-mikro: Zeile { titel: @tr("Mikrofon stumm"); Toggle { on: Api.ton.stumm; label: @tr("Mikrofon stumm"); with-text: false; toggled(v) => { Api.ton-aktion("stumm", v ? 1 : 0); } } }
+        if !Api.ton.standard: Zeile { titel: @tr("Standardgerät"); text: @tr("Windows spielt den Ton gerade woanders ab"); Button { text: @tr("Als Standard nutzen"); clicked => { Api.ton-aktion("standard", 1); } } }
+    }
+    if g.ton && !g.eq: Karte {
+        titel: @tr("Equalizer und Klang");
+        Zeile { titel: @tr("Der Klangtreiber fehlt"); text: @tr("Er wird mit der Software des Herstellers installiert."); Button { text: @tr("Treiber besorgen"); clicked => { Api.oeffne("hilfe"); } } }
+    }
+    if g.eq: Karte {
+        Zeile { titel: "Equalizer"; text: @tr("Links die tiefen, rechts die hohen Töne"); Toggle { on: Api.ton.eq-an; label: "Equalizer"; toggled(v) => { Api.ton-aktion("eq", v ? 1 : 0); } } }
+        Wahl { texte: Api.vorlagen; wahl: Api.ton.vorlage; label: @tr("Vorlage"); neu(v) => { Api.ton-aktion("vorlage", v); } }
+        HorizontalLayout {
+            opacity: Api.ton.eq-an ? 1 : 0.4;
+            for w[i] in Api.eq: Band { wert: w; hz: Api.baender[i]; horizontal-stretch: 1; neu(v) => { Api.band(i, v); } }
+        }
+    }
+    if g.eq: HorizontalLayout {
+        spacing: 14px;
+        VerticalLayout {
+            spacing: 14px; alignment: start;
+            width: Api.ton.hat-mikro ? (root.width - 14px) / 2 : root.width;
+            Tonkarte { zeilen: Api.klang-zeilen; titel: @tr("Klang"); }
+            Tonkarte { zeilen: Api.raum-zeilen; titel: @tr("Raumklang"); }
+        }
+        if Api.ton.hat-mikro: VerticalLayout { alignment: start; Tonkarte { zeilen: Api.mikro-zeilen; titel: @tr("Mikrofon"); } }
+    }
+    if g.eq: HorizontalLayout { alignment: start; Button { text: @tr("Klang zurücksetzen"); clicked => { Api.ton-aktion("zurueck", 0); } } }
+}
+
+component Geraet inherits Seite {
+    property <GeraetBild> g: Api.geraet;
+    titel: g.titel;
+    unter: g.unter;
+    punkt: !g.wartet;
+    gut: g.verbunden;
+    if !Api.dienst: Einrichten { }
+    if Api.dienst && g.ungeprueft: Karte {
+        Zeile {
+            titel: g.abgestuerzt ? @tr("Zur Sicherheit abgeschaltet") : g.wartet ? @tr("Dieses Modell ist noch nicht geprüft") : @tr("Du probierst ein ungeprüftes Modell aus");
+            text: g.abgestuerzt ? @tr("Beim letzten Ausprobieren ist der PC oder das Programm stehen geblieben. Seitdem wird nichts mehr an das Gerät geschickt. Versuche es nur noch einmal, wenn der Absturz sicher einen anderen Grund hatte.")
+                : !g.wartet ? @tr("Stimmt etwas nicht, schalte es hier wieder ab. Dann wird nichts mehr an das Gerät geschickt.")
+                : @tr("Community RGB kennt die Technik, aber noch niemand hat es an diesem Modell getestet. Bis du zustimmst, wird nichts verändert.")
+                + (g.heikel ? @tr(" Dieses Teil hängt direkt am Mainboard. Falsche Befehle können hier im schlimmsten Fall Schaden anrichten. Schließe vorher alles, was du gerade bearbeitest.") : @tr(" Leuchtet es falsch, hilft meist Abschalten und neu Einstecken."));
+            Button { text: g.abgestuerzt ? @tr("Noch einmal versuchen") : g.wartet ? @tr("Ausprobieren") : @tr("Nicht mehr benutzen"); primary: g.wartet && !g.abgestuerzt; clicked => { Api.erlaube(g.wartet); } }
+        }
+    }
+    if Api.dienst && g.hinweis != "": Karte {
+        Zeile { titel: @tr("Dieses Gerät ist gerade nicht erreichbar"); text: g.hinweis; if g.hilfe: Button { text: @tr("Treiber besorgen"); clicked => { Api.oeffne("hilfe"); } } }
+    }
+    if g.tastatur: Rectangle {
+        border-radius: 14px; background: #0b0c10;
+        height: tasten.height + 28px;
+        tasten := Tastatur { x: 14px; y: 14px; width: parent.width - 28px; tasten: Api.tasten; farben: Api.tastenfarben; breite: g.breite; hoehe: g.hoehe; }
+    }
+    if g.licht && !g.tastatur: Karte { Leiste { farben: Api.leiste; } }
+    if g.licht && Api.allgemein.gemeinsam: Karte {
+        Zeile { titel: @tr("Alle Geräte leuchten gerade gleich"); text: @tr("Farbe und Effekt stellst du in der Übersicht ein"); Button { text: @tr("Einzeln steuern"); clicked => { Api.schalter("gemeinsam", false); } } }
+    }
+    if g.licht && g.ebenen && !Api.allgemein.gemeinsam: Ebenen { }
+    if g.licht && !Api.allgemein.gemeinsam: Editor { }
+    if g.im-chip: Dim { text: @tr("Die Effekte laufen im Chip des Geräts, damit Spiele nicht ruckeln. Sie können deshalb etwas anders aussehen als in der Vorschau."); wrap: word-wrap; }
+    if g.dpi: Dpi { }
+    if g.hz-texte.length > 0: Karte {
+        titel: @tr("Abtastrate");
+        Dim { text: @tr("Wie oft das Gerät pro Sekunde Eingaben meldet (Hz).") + (g.hz-schnell ? @tr(" Über 1000 Hz steigt die CPU-Last in Spielen spürbar.") : ""); wrap: word-wrap; }
+        Wahl { texte: g.hz-texte; wahl: g.hz; label: @tr("Abtastrate"); neu(v) => { Api.hz(v); } }
+    }
+    if g.speichern: Karte {
+        Zeile { titel: @tr("Farbe fest speichern"); text: @tr("Dann leuchtet sie schon beim Start in dieser Farbe, auch ohne Programm"); Button { text: @tr("Im Gerät speichern"); enabled: g.verbunden; clicked => { Api.speichern(); } } }
+    }
+    if g.pc-aus: Karte {
+        Zeile { titel: @tr("Dunkel lassen, wenn der PC aus ist"); text: @tr("Speichert \"aus\" im Mainboard, damit im ausgeschalteten Zustand nichts leuchtet"); Toggle { on: Api.allgemein.mainboard-aus; label: @tr("Dunkel lassen, wenn der PC aus ist"); toggled(v) => { Api.schalter("mainboard-aus", v); } } }
+    }
+    if Api.anschluesse.length > 0: Karte {
+        titel: @tr("Anschlüsse");
+        Dim { text: @tr("Gib für jeden adressierbaren 5-Volt-Anschluss an, wie viele LEDs dranhängen. Die 12-Volt-Anschlüsse leuchten immer mit."); wrap: word-wrap; }
+        for n[i] in Api.anschluesse: Zeile { titel: @tr("Anschluss {}", i + 1); Zahl { wert: n; von: 0; bis: 120; label: @tr("LEDs an Anschluss {}", i + 1); neu(v) => { Api.anschluss(i, v); } } }
+    }
+    if g.akku || g.ton: Headset { }
+    if g.eigen: Karte {
+        Zeile { titel: @tr("Dieses Gerät hast du selbst hinzugefügt"); text: @tr("Leuchtet es richtig, schicke die Datei weiter. Dann funktioniert es auch bei anderen."); HorizontalLayout { spacing: 10px; Button { text: @tr("Entfernen"); clicked => { Api.geraet-weg(); } } Button { text: @tr("Weitergeben"); clicked => { Api.oeffne("beisteuern"); } } } }
+    }
+}
+
+component Einstellungen inherits Seite {
+    titel: @tr("Einstellungen");
+    unter: @tr("Gilt für alle Geräte");
+    if !Api.dienst: Einrichten { }
+    Karte {
+        titel: @tr("Wenn du nicht am PC bist");
+        Zeile { titel: @tr("LEDs dimmen, wenn die Bildschirme ausgehen"); text: @tr("Wann das ist, stellst du in Windows unter Energie ein"); Toggle { on: Api.allgemein.ruhe; label: @tr("LEDs dimmen"); toggled(v) => { Api.schalter("ruhe", v); } } }
+        if Api.allgemein.ruhe: Regler { titel: @tr("Helligkeit dann"); wert: Api.allgemein.ruhe-hell; neu(v) => { Api.ruhe-hell(v); } }
+        HorizontalLayout { alignment: start; Button { text: @tr("Energie-Einstellungen öffnen"); clicked => { Api.link("ms-settings:powersleep"); } } }
+    }
+    Karte {
+        titel: @tr("Beim Herunterfahren");
+        Zeile { titel: @tr("Mainboard dunkel, wenn der PC aus ist"); text: @tr("Speichert \"aus\" im Mainboard"); Toggle { on: Api.allgemein.mainboard-aus; label: @tr("Mainboard dunkel"); toggled(v) => { Api.schalter("mainboard-aus", v); } } }
+        Zeile { titel: @tr("Alles ausschalten"); text: @tr("Schaltet auch Tastatur und Maus dunkel"); Toggle { on: Api.allgemein.alles-aus; label: @tr("Alles ausschalten"); toggled(v) => { Api.schalter("alles-aus", v); } } }
+    }
+    Karte {
+        Zeile { titel: @tr("Sprache"); text: @tr("Automatisch nimmt die Sprache von Windows"); Wahl { texte: Api.sprachen; wahl: Api.allgemein.sprache; label: @tr("Sprache"); neu(v) => { Api.sprache(v); } } }
+    }
+    Karte {
+        titel: "Community RGB " + Api.version;
+        Dim { text: @tr("Kostenlos und offen unter der GPL-3.0. Ohne Garantie, auch ohne die der Marktreife. Du darfst das Programm weitergeben und ändern, solange der Quelltext offen bleibt."); wrap: word-wrap; }
+        Dim { text: @tr("Wie die Geräte gesteuert werden, stammt zum großen Teil aus OpenRGB, OpenLinkHub und HeadsetControl. Danke dafür! Oberfläche mit Slint, Zugriff auf Mainboard und RAM mit PawnIO."); wrap: word-wrap; }
+    }
+}
+
+component Hilfe inherits Seite {
+    titel: @tr("Treiber und Hilfe");
+    unter: @tr("Was deine Geräte brauchen und welche Programme sich mit Community RGB in die Quere kommen");
+    Karte {
+        titel: @tr("Treiber und Software");
+        for t in Api.treiber: Zeile {
+            titel: t.name;
+            text: t.wozu;
+            HorizontalLayout {
+                spacing: 14px;
+                Label { text: t.stand; color: t.gut ? Theme.good : t.noetig ? Theme.critical : Theme.dim; font-size: 13px; }
+                Button { text: t.knopf; icon: "\u{E896}"; primary: !t.gut && t.noetig; clicked => { Api.link(t.link); } }
+            }
+        }
+        Dim { text: @tr("Die Knöpfe öffnen nur die offiziellen Seiten der Hersteller in deinem Browser."); wrap: word-wrap; }
+    }
+    HorizontalLayout {
+        padding-top: 8px; spacing: 12px;
+        VerticalLayout {
+            horizontal-stretch: 1; spacing: 2px;
+            Text { text: @tr("Andere Beleuchtungsprogramme"); color: Theme.text; font-size: 18px; font-weight: 600; }
+            Dim { text: Api.konflikte-gefunden == 0 ? @tr("Auf diesem PC stört gerade keins.") : @tr("Zwei Programme für dasselbe Gerät stören sich gegenseitig."); wrap: word-wrap; }
+        }
+        VerticalLayout { alignment: center; Button { icon: "\u{E72C}"; text: @tr("Neu suchen"); clicked => { Api.neu-suchen(); } } }
+    }
+    for k[i] in Api.konflikte: Karte {
+        Rectangle {
+            height: kopf.preferred-height;
+            accessible-role: button; accessible-label: k.name + ", " + k.stand; accessible-expandable: true; accessible-expanded: k.offen;
+            accessible-action-default => { Api.konflikt(i); }
+            kopf := Zeile {
+                titel: k.name;
+                text: k.rat;
+                HorizontalLayout {
+                    spacing: 12px;
+                    Label { text: k.stand; font-size: 13px; color: k.gefunden ? Theme.caution : Theme.dim; }
+                    Icon { text: k.offen ? "\u{E70E}" : "\u{E70D}"; font-size: 12px; color: Theme.dim; }
+                }
+            }
+            Press { clicked => { Api.konflikt(i); } }
+        }
+        if k.offen && k.warnung != "": Rectangle {
+            border-radius: 10px; background: Theme.caution.with-alpha(0.13);
+            HorizontalLayout {
+                padding: 12px; spacing: 12px;
+                Icon { text: "\u{E7BA}"; color: Theme.caution; }
+                Label { text: k.warnung; wrap: word-wrap; font-size: 13px; horizontal-stretch: 1; }
+            }
+        }
+        if k.offen: Text { text: k.schritte; color: Theme.text; font-size: 14px; wrap: word-wrap; }
+        if k.offen: HorizontalLayout {
+            alignment: start; spacing: 10px;
+            if k.apps: Button { text: @tr("Windows: Installierte Apps"); clicked => { Api.link("ms-settings:appsfeatures"); } }
+            if k.knopf != "": Button { text: k.knopf; clicked => { Api.link(k.link); } }
+        }
+    }
+    Karte {
+        titel: @tr("Dein Gerät fehlt?");
+        Dim { text: Api.kann-liste; wrap: word-wrap; }
+        HorizontalLayout { alignment: start; Button { text: @tr("Gerät hinzufügen"); clicked => { Api.oeffne("beisteuern"); } } }
+    }
+}
+
+component Beisteuern inherits Seite {
+    property <Fehlt> f: Api.fehlt;
+    property <bool> da: Api.fehlende.length > 0;
+    // Schon eingebaute Geräte brauchen keine KI
+    property <bool> bekannt: f.bekannt != "" && !f.trotzdem;
+    property <bool> ki: da && !f.intern && !bekannt;
+    titel: @tr("Gerät fehlt?");
+    unter: @tr("Hier bringst du es Schritt für Schritt zum Leuchten. Programmieren musst du nicht.");
+    if !Api.dienst: Einrichten { }
+    Karte {
+        titel: @tr("1. Wähle dein Gerät");
+        if !root.da: Dim { text: @tr("Suche läuft …"); }
+        for g[i] in Api.fehlende: Rectangle {
+            height: 52px; border-radius: 10px;
+            background: gp.hovered ? Theme.track : Theme.hover; border-width: i == root.f.wahl ? 2px : 0px; border-color: Theme.accent;
+            accessible-role: radio-button; accessible-label: g.name + ", " + g.text; accessible-checked: i == root.f.wahl;
+            accessible-action-default => { Api.fehlt-waehle(i); }
+            VerticalLayout {
+                padding-left: 14px; padding-right: 14px; alignment: center; spacing: 1px;
+                Label { text: g.name; overflow: elide; accessible-role: none; }
+                Dim { text: g.text; overflow: elide; accessible-role: none; }
+            }
+            gp := Press { clicked => { Api.fehlt-waehle(i); } }
+        }
+        Zeile {
+            titel: @tr("Nicht dabei?");
+            text: @tr("Stecke es mit Kabel oder Funkempfänger ein und suche neu. Über Bluetooth geht es nicht. Fertig getestete Geräte stehen nur links in der Liste.");
+            Button { icon: "\u{E72C}"; text: @tr("Neu suchen"); clicked => { Api.fehlt-suchen(); } }
+        }
+    }
+    if root.da && root.f.intern: Karte {
+        titel: @tr("2. Schau zuerst links in die Liste");
+        Dim { text: @tr("Steht deine Grafikkarte, dein RAM oder dein Mainboard links unter \"Geräte\", ist es schon eingebaut. Öffne es dort und klicke auf \"Ausprobieren\". Dann bist du hier fertig."); wrap: word-wrap; }
+    }
+    if root.da && root.bekannt: Karte {
+        titel: @tr("2. Probiere es aus");
+        Dim { text: @tr("Gute Nachricht: Dieses Gerät ist schon eingebaut, es hat nur noch niemand getestet. Eine KI brauchst du nicht."); wrap: word-wrap; }
+        Schritt { nr: 1; titel: @tr("Öffne das Gerät und klicke auf \"Ausprobieren\""); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Zum Gerät"); primary: true; enabled: Api.dienst; clicked => { Api.oeffne(root.f.bekannt); } } } }
+        Schritt { nr: 2; titel: @tr("Stelle nacheinander Rot, Grün und Blau ein"); text: @tr("Leuchtet jedes Mal das ganze Gerät in der richtigen Farbe, ist alles gut."); }
+        Schritt { nr: 3; titel: @tr("Klappt es nicht?"); text: @tr("Eine KI kann den Fehler suchen. Schreib ihr genau, was du siehst."); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Mit KI weitermachen"); clicked => { Api.fehlt.trotzdem = true; } } } }
+    }
+    if root.ki: Karte {
+        titel: @tr("2. Frage eine KI");
+        Dim { text: @tr("Die KI sucht im Internet, wie dein Gerät gesteuert wird, und schreibt eine kleine Gerätedatei."); wrap: word-wrap; }
+        Schritt {
+            nr: 1; titel: @tr("Kopiere den fertigen Text"); text: @tr("Darin steht, welches Gerät du hast und was die KI tun soll.");
+            HorizontalLayout {
+                alignment: start; spacing: 12px; padding-top: 6px;
+                Button { icon: "\u{E8C8}"; text: @tr("Text kopieren"); primary: true; clicked => { kopie.select-all(); kopie.copy(); Api.fehlt.kopiert = true; } }
+                if root.f.kopiert: VerticalLayout { alignment: center; Label { text: @tr("Kopiert"); color: Theme.good; font-size: 13px; } }
+            }
+        }
+        Schritt {
+            nr: 2; titel: @tr("Öffne eine KI"); text: @tr("Nimm eine, die im Internet suchen kann. Die Knöpfe öffnen nur die Webseite, eingefügt wird nichts von selbst.");
+            HorizontalLayout {
+                alignment: start; spacing: 10px; padding-top: 6px;
+                Button { text: "Claude"; clicked => { Api.link("https://claude.ai/new"); } }
+                Button { text: "ChatGPT"; clicked => { Api.link("https://chatgpt.com/"); } }
+                Button { text: "Gemini"; clicked => { Api.link("https://gemini.google.com/app"); } }
+            }
+        }
+        Schritt { nr: 3; titel: @tr("Füge den Text dort ein"); text: @tr("Klicke in das Textfeld, drücke Strg + V und dann Enter. Fragt die KI nach dem Modell, schau auf die Unterseite des Geräts."); }
+        Schritt { nr: 4; titel: @tr("Kopiere die Antwort"); text: @tr("Am Ende schickt die KI einen Kasten mit Code. Klicke an dem Kasten auf \"Kopieren\"."); }
+    }
+    if root.ki: Karte {
+        titel: @tr("3. Probiere es aus");
+        Schritt {
+            nr: 1; titel: @tr("Füge die Antwort hier ein"); text: @tr("Das Programm prüft sie zuerst. Nimm nur Dateien, deren Herkunft du kennst: Falsche Befehle können ein Gerät stören.");
+            HorizontalLayout {
+                alignment: start; padding-top: 6px;
+                Button { icon: "\u{E77F}"; text: @tr("Aus Zwischenablage einfügen"); enabled: Api.dienst; clicked => { eingang.text = ""; eingang.paste(); Api.fehlt-einfuegen(eingang.text); eingang.text = ""; } }
+            }
+            if root.f.text != "": Label { text: root.f.text; color: root.f.gut ? Theme.good : Theme.critical; wrap: word-wrap; }
+            if root.f.text != "" && !root.f.gut: Dim { text: @tr("Schreib der KI diese Meldung. Sie bessert die Datei aus, danach fügst du die neue Antwort hier ein."); wrap: word-wrap; }
+        }
+        Schritt { nr: 2; titel: @tr("Öffne das Gerät und klicke auf \"Ausprobieren\""); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Zum Gerät"); primary: root.f.geraet != ""; enabled: root.f.geraet != ""; clicked => { Api.oeffne(root.f.geraet); } } } }
+        Schritt { nr: 3; titel: @tr("Stelle nacheinander Rot, Grün und Blau ein"); text: @tr("Leuchtet jedes Mal das ganze Gerät in der richtigen Farbe, ist alles gut."); }
+    }
+    if root.ki: Karte {
+        titel: @tr("Klappt es nicht?");
+        Zeile { titel: @tr("Die KI findet nichts"); text: @tr("Dann geht es noch nicht. Lass sie nichts raten. Speichere trotzdem unten die Datei, damit ein Entwickler weitermachen kann."); }
+        Zeile { titel: @tr("Die Farben sind falsch oder nur ein Teil leuchtet"); text: @tr("Schreib der KI, welche Farbe du eingestellt hast und was du siehst. Füge ihre neue Antwort wieder oben ein."); }
+        Zeile { titel: @tr("Es passiert gar nichts"); text: @tr("Beende andere Beleuchtungsprogramme, stecke das Gerät neu ein und versuche es noch einmal."); }
+        Zeile { titel: @tr("Das Gerät reagiert seltsam"); text: @tr("Öffne es links in der Liste, klicke auf \"Entfernen\" und stecke es neu ein."); }
+    }
+    if root.da: Karte {
+        titel: root.ki ? @tr("4. Hilf den anderen") : @tr("3. Hilf den anderen");
+        Dim { text: root.f.intern ? @tr("Fehlt das Teil links, kann es nur ein Entwickler einbauen, denn falsche Befehle könnten dort Schaden anrichten. Schicke uns dafür die Kennungen aus deinem PC.")
+            : @tr("Schick uns das Ergebnis, auch wenn alles klappt. Dann funktioniert das Gerät bald auch bei anderen."); wrap: word-wrap; }
+        Schritt {
+            nr: 1; titel: @tr("Speichere die Datei"); text: root.f.datei;
+            HorizontalLayout { alignment: start; padding-top: 6px; Button { icon: "\u{E74E}"; text: @tr("Datei speichern"); primary: root.f.intern; clicked => { Api.fehlt-speichern(); } } }
+        }
+        Schritt {
+            nr: 2; titel: @tr("Schicke sie über GitHub"); text: @tr("Ziehe die Datei in das Formular und wähle aus, was passiert ist. Du brauchst ein kostenloses GitHub-Konto, und deine Meldung ist öffentlich.");
+            HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Formular öffnen"); clicked => { Api.link(Api.formular); } } }
+        }
+        Dim { text: @tr("Das Programm verschickt nie etwas von selbst. In der Datei stehen nur Modell, Kennungen und Anschlüsse, keine Seriennummern und kein Name."); wrap: word-wrap; }
+    }
+    // Unsichtbar, nur für die Zwischenablage
+    Rectangle {
+        height: 0px; clip: true;
+        kopie := TextInput { width: 100px; height: 10px; text: Api.fehlt-prompt; single-line: false; read-only: true; accessible-role: none; }
+        eingang := TextInput { width: 100px; height: 10px; single-line: false; accessible-role: none; }
+    }
+}
+
+export component Hauptfenster inherits Window {
+    title: "Community RGB";
+    background: Theme.page;
+    default-font-family: "Segoe UI";
+    default-font-size: 14px;
+    min-width: 960px; min-height: 620px;
+    preferred-width: 1220px; preferred-height: 880px;
+    // Die Bildlaufleisten sind die einzigen fertigen Bedienelemente, sie folgen dem Aussehen
+    property <ColorScheme> aussehen: Theme.dark ? ColorScheme.dark : ColorScheme.light;
+    changed aussehen => { Palette.color-scheme = aussehen; }
+    init => { Palette.color-scheme = aussehen; }
+    HorizontalLayout {
+        padding: 12px; padding-top: 4px; spacing: 12px;
+        Seitenleiste { }
+        Rectangle {
+            horizontal-stretch: 1;
+            border-radius: 18px;
+            background: Theme.content;
+            clip: true;
+            if Api.seite == "uebersicht": Uebersicht { width: 100%; height: 100%; }
+            if Api.seite == "einstellungen": Einstellungen { width: 100%; height: 100%; }
+            if Api.seite == "hilfe": Hilfe { width: 100%; height: 100%; }
+            if Api.seite == "beisteuern": Beisteuern { width: 100%; height: 100%; }
+            if Api.seite != "uebersicht" && Api.seite != "einstellungen" && Api.seite != "hilfe" && Api.seite != "beisteuern": Geraet { width: 100%; height: 100%; }
+        }
+    }
+}

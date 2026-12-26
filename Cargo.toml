@@ -1,0 +1,69 @@
+[package]
+name = "community-rgb"
+version = "0.1.0"
+edition = "2024"
+description = "Community RGB"
+license = "GPL-3.0-or-later"
+# Von hier kommt auch die Adresse des Formulars im Programm
+repository = "https://github.com/Oni-Saitama/Community-RGB"
+publish = false
+
+[lib]
+name = "gemeinsam"
+path = "src/lib.rs"
+
+[[bin]]
+name = "CommunityRGB"
+path = "src/bin/app/main.rs"
+
+[[bin]]
+name = "CommunityRGB-Dienst"
+path = "src/bin/dienst/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Software-Renderer: Die GPU-Renderer laden den Grafiktreiber, der allein mehr als 100 MB kostet
+slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "accessibility", "raw-window-handle-06", "unstable-winit-030"] }
+raw-window-handle = "0.6"
+windows-core = "0.62"
+windows-registry = "0.6"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Devices_HumanInterfaceDevice",
+    "Win32_Devices_Properties",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio_Apo",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Security_Authorization",
+    "Win32_Globalization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+slint-build = "1.19.1"
+winresource = "0.1"
+
+# Nicht auf Größe optimiert und nicht "gestrippt": Solche Programme hält Defender gern für Schadsoftware

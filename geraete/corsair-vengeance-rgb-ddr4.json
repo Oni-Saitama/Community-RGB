@@ -1,0 +1,9 @@
+{
+  "name": "Corsair Vengeance RGB",
+  "hersteller": "Corsair",
+  "art": "ram",
+  "treiber": "corsair-vengeance",
+  "ram": "CMR",
+  "geprueft": true,
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

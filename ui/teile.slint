@@ -1,0 +1,269 @@
+// Bausteine, die nur Community RGB braucht.
+import { ScrollView } from "std-widgets.slint";
+import { Theme, Icon, Label, Dim, Card, Press, Button, IconButton, Toggle, VolumeSlider } from "theme.slint";
+
+export component Seite inherits Rectangle {
+    in property <string> titel;
+    in property <string> unter;
+    in property <bool> punkt;
+    in property <bool> gut;
+    // Auf breiten Fenstern bleibt der Inhalt lesbar schmal
+    property <length> rand: 32px + max(0px, (self.width - 1080px) / 2);
+    ScrollView {
+        width: 100%; height: 100%;
+        content-width: self.width;
+        content-height: max(self.height, inhalt.preferred-height);
+        inhalt := VerticalLayout {
+            width: root.width;
+            alignment: start;
+            padding-left: root.rand; padding-right: root.rand; padding-top: 24px; padding-bottom: 32px;
+            spacing: 14px;
+            VerticalLayout {
+                spacing: 4px; padding-bottom: 4px;
+                Text { text: root.titel; color: Theme.text; font-size: 28px; font-weight: 600; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    if root.punkt: VerticalLayout {
+                        alignment: center; horizontal-stretch: 0;
+                        Rectangle { width: 8px; height: 8px; border-radius: 4px; background: root.gut ? Theme.good : Theme.critical; }
+                    }
+                    Dim { text: root.unter; font-size: 14px; wrap: word-wrap; horizontal-stretch: 1; }
+                }
+            }
+            @children
+        }
+    }
+}
+
+export component Karte inherits Card {
+    in property <string> titel;
+    VerticalLayout {
+        padding: 18px; spacing: 14px;
+        alignment: start;
+        if root.titel != "": Text { text: root.titel; color: Theme.text; font-size: 15px; font-weight: 600; }
+        @children
+    }
+}
+
+// Ein Schritt einer Anleitung: Zahl im Kreis, Titel, Erklärung und darunter Knöpfe
+export component Schritt inherits HorizontalLayout {
+    in property <int> nr;
+    in property <string> titel;
+    in property <string> text;
+    spacing: 14px;
+    VerticalLayout {
+        alignment: start;
+        Rectangle { width: 26px; height: 26px; border-radius: 13px; background: Theme.track; Label { text: root.nr; font-size: 13px; horizontal-alignment: center; accessible-role: none; } }
+    }
+    VerticalLayout {
+        alignment: start; spacing: 4px; padding-top: 3px; horizontal-stretch: 1;
+        Label { text: root.titel; wrap: word-wrap; accessible-label: root.nr + ". " + root.titel; }
+        if root.text != "": Dim { text: root.text; wrap: word-wrap; }
+        @children
+    }
+}
+
+// Titel und Erklärung links, ein Bedienelement rechts
+export component Zeile inherits HorizontalLayout {
+    in property <string> titel;
+    in property <string> text;
+    spacing: 16px;
+    VerticalLayout {
+        alignment: center; spacing: 2px; horizontal-stretch: 1;
+        Label { text: root.titel; wrap: word-wrap; }
+        if root.text != "": Dim { text: root.text; wrap: word-wrap; }
+    }
+    VerticalLayout { alignment: center; horizontal-stretch: 0; @children }
+}
+
+export component Regler inherits HorizontalLayout {
+    in property <string> titel;
+    in property <int> wert;
+    in property <int> von: 0;
+    in property <int> bis: 100;
+    in property <string> einheit: " %";
+    callback neu(int);
+    spacing: 14px;
+    Label { text: root.titel; width: 130px; overflow: elide; }
+    VolumeSlider { minimum: root.von; maximum: root.bis; value: root.wert; label: root.titel; step: root.bis > 20 ? 5 : 1; horizontal-stretch: 1; moved(v) => { root.neu(v); } }
+    Label { text: root.wert + root.einheit; width: 52px; horizontal-alignment: right; }
+}
+
+// Mehrere Möglichkeiten nebeneinander, genau eine ist gewählt
+export component Wahl inherits HorizontalLayout {
+    in property <[string]> texte;
+    in property <int> wahl: -1;
+    in property <string> label;
+    callback neu(int);
+    alignment: start;
+    Rectangle {
+        height: 36px; border-radius: 10px; background: Theme.track;
+        accessible-role: groupbox;
+        accessible-label: label;
+        HorizontalLayout {
+            padding: 3px; spacing: 2px;
+            for t[i] in root.texte: Rectangle {
+                border-radius: 8px;
+                background: i == root.wahl ? Theme.card : p.hovered ? Theme.hover : transparent;
+                accessible-role: radio-button;
+                accessible-label: t;
+                accessible-checked: i == root.wahl;
+                accessible-action-default => { root.neu(i); }
+                HorizontalLayout {
+                    padding-left: 13px; padding-right: 13px;
+                    Label { text: t; font-size: 13px; font-weight: i == root.wahl ? 600 : 400; color: i == root.wahl ? Theme.accent-text : Theme.text; accessible-role: none; }
+                }
+                p := Press { radius: 8px; clicked => { root.neu(i); } }
+            }
+        }
+    }
+}
+
+// Zahl mit Minus und Plus, auch zum Eintippen
+export component Zahl inherits HorizontalLayout {
+    in property <int> wert;
+    in property <int> von;
+    in property <int> bis;
+    in property <int> schritt: 1;
+    in property <string> label;
+    callback neu(int);
+    function setze(v: int) {
+        if (clamp(v, von, bis) != wert) { root.neu(clamp(v, von, bis)); }
+        feld.text = clamp(v, von, bis);
+    }
+    changed wert => { if (!feld.has-focus) { feld.text = wert; } }
+    spacing: 6px;
+    horizontal-stretch: 0;
+    IconButton { icon: "\u{E738}"; tip: @tr("{} verringern", root.label); enabled: root.wert > root.von; clicked => { root.setze(root.wert - root.schritt); } }
+    Rectangle {
+        width: 72px; height: 36px; border-radius: 10px; border-width: feld.has-focus ? 2px : 1px;
+        border-color: feld.has-focus ? Theme.accent : Theme.line; background: Theme.content;
+        feld := TextInput {
+            x: 8px; width: parent.width - 16px; height: 100%;
+            text: root.wert;
+            input-type: number; color: Theme.text; font-size: 14px; single-line: true;
+            selection-background-color: Theme.accent; selection-foreground-color: Theme.on-accent;
+            horizontal-alignment: center; vertical-alignment: center;
+            accessible-role: spinbox; accessible-label: root.label; accessible-value: self.text;
+            accepted => { root.setze(self.text.is-float() ? self.text.to-float() : root.wert); }
+            changed has-focus => { if (!self.has-focus) { root.setze(self.text.is-float() ? self.text.to-float() : root.wert); } }
+        }
+    }
+    IconButton { icon: "\u{E710}"; tip: @tr("{} erhöhen", root.label); enabled: root.wert < root.bis; clicked => { root.setze(root.wert + root.schritt); } }
+}
+
+// Senkrechter Regler für den Equalizer, -12 bis 12
+export component Band inherits VerticalLayout {
+    in property <int> wert;
+    in property <string> hz;
+    callback neu(int);
+    spacing: 6px;
+    Dim { text: (root.wert > 0 ? "+" : "") + root.wert; horizontal-alignment: center; }
+    bahn := Rectangle {
+        height: 150px; min-width: 30px;
+        property <length> weg: self.height - 18px;
+        property <length> y0: weg * (12 - root.wert) / 24;
+        accessible-role: slider;
+        accessible-label: "Equalizer " + root.hz + " Hertz";
+        accessible-value: root.wert;
+        accessible-value-minimum: -12;
+        accessible-value-maximum: 12;
+        accessible-value-step: 1;
+        accessible-action-increment => { setze(root.wert + 1); }
+        accessible-action-decrement => { setze(root.wert - 1); }
+        function setze(v: int) { if (clamp(v, -12, 12) != root.wert) { root.neu(clamp(v, -12, 12)); } }
+        Rectangle { width: 6px; border-radius: 3px; background: Theme.track; }
+        // Balken von der Mitte aus
+        Rectangle { width: 6px; border-radius: 3px; background: Theme.accent; y: min(bahn.y0 + 9px, bahn.height / 2); height: abs(bahn.y0 + 9px - bahn.height / 2); }
+        Rectangle { y: bahn.y0; width: 18px; height: 18px; border-radius: 9px; background: Theme.accent; border-width: 4px; border-color: Theme.card;
+            Rectangle { border-radius: 9px; border-width: fs.has-focus ? 2px : 1px; border-color: fs.has-focus ? Theme.accent-text : Theme.track; }
+        }
+        fs := FocusScope {
+            focus-on-click: false;
+            key-pressed(e) => {
+                if (e.text == Key.UpArrow || e.text == Key.RightArrow) { bahn.setze(root.wert + 1); return accept; }
+                if (e.text == Key.DownArrow || e.text == Key.LeftArrow) { bahn.setze(root.wert - 1); return accept; }
+                return reject;
+            }
+        }
+        ta := TouchArea {
+            function zieh() { bahn.setze(round(12 - (self.mouse-y - 9px) / bahn.weg * 24)); }
+            pointer-event(e) => { if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) { zieh(); } }
+            moved => { zieh(); }
+        }
+    }
+    Dim { text: root.hz; horizontal-alignment: center; }
+}
+
+// Zeigt, wie ein Gerät gerade leuchtet
+export component Leiste inherits HorizontalLayout {
+    in property <[color]> farben;
+    height: 22px;
+    spacing: 4px;
+    for f in root.farben: Rectangle { border-radius: 4px; background: f; }
+}
+
+export struct TasteBild { x: float, y: float, b: float, h: float, text: string, klein: string, ecke: bool, symbol: bool, klein-symbol: bool }
+
+export component Tastatur inherits Rectangle {
+    in property <[TasteBild]> tasten;
+    in property <[color]> farben;
+    in property <float> breite: 1;
+    in property <float> hoehe: 1;
+    property <length> mass: self.width / max(1, breite);
+    height: mass * hoehe;
+    for t[i] in root.tasten: taste := Rectangle {
+        property <color> f: root.farben[i];
+        // Etwas aufhellen, sonst ist reines Blau auf Schwarz kaum lesbar
+        property <color> schrift: f.brighter(0.4).mix(#ffffff, 0.72);
+        property <color> kappe: f.mix(#101216, 0.22);
+        property <color> kante: f.mix(#262a33, 0.85);
+        property <length> r: 0.13 * root.mass;
+        x: t.x * root.mass; y: t.y * root.mass;
+        width: (t.b - 0.09) * root.mass; height: (t.h - 0.09) * root.mass;
+        if !t.ecke: Rectangle { border-radius: parent.r; background: parent.kappe; border-width: 1.5px; border-color: parent.kante; }
+        // Die deutsche Enter-Taste ist unten schmaler
+        if t.ecke: Rectangle {
+            Rectangle { x: 0; y: 0; height: 0.91 * root.mass; border-radius: taste.r; background: kante; }
+            Rectangle { x: 0.25 * root.mass; y: 0; width: parent.width - self.x; border-radius: taste.r; background: kante; }
+            Rectangle { x: 1.5px; y: 1.5px; width: parent.width - 3px; height: 0.91 * root.mass - 3px; border-radius: taste.r - 1px; background: kappe; }
+            Rectangle { x: 0.25 * root.mass + 1.5px; y: 1.5px; width: parent.width - self.x - 1.5px; height: parent.height - 3px; border-radius: taste.r - 1px; background: kappe; }
+        }
+        VerticalLayout {
+            alignment: center;
+            Text {
+                text: t.text; color: schrift; font-weight: 600; horizontal-alignment: center;
+                font-family: t.symbol ? Theme.icon-font : "";
+                font-size: root.mass * (t.symbol ? 0.3 : t.text.character-count > 4 ? 0.2 : t.text.character-count > 2 ? 0.23 : 0.33);
+            }
+            if t.klein != "": Text { text: t.klein; color: schrift.with-alpha(0.75); font-weight: 600; horizontal-alignment: center; font-size: root.mass * 0.21; font-family: t.klein-symbol ? Theme.icon-font : ""; }
+        }
+    }
+}
+
+// Farbkreis. Außen kräftig, innen weiß. Der Winkel ist der Farbton
+export component Farbkreis inherits Rectangle {
+    in property <image> bild;
+    in property <float> x-lage; // -1 bis 1
+    in property <float> y-lage;
+    in property <color> farbe;
+    in property <bool> enabled: true;
+    callback gewaehlt(float, float);
+    width: 200px; height: 200px;
+    opacity: enabled ? 1 : 0.3;
+    accessible-role: image;
+    accessible-label: @tr("Farbkreis");
+    Image { source: root.bild; width: 100%; height: 100%; image-rendering: smooth; }
+    Rectangle {
+        x: (root.x-lage + 1) / 2 * root.width - 11px; y: (root.y-lage + 1) / 2 * root.height - 11px;
+        width: 22px; height: 22px; border-radius: 11px; background: root.farbe; border-width: 3px; border-color: white;
+        Rectangle { border-radius: 11px; border-width: 1px; border-color: #00000066; }
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: crosshair;
+        function zieh() { root.gewaehlt(self.mouse-x / self.width * 2 - 1, self.mouse-y / self.height * 2 - 1); }
+        pointer-event(e) => { if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) { zieh(); } }
+        moved => { zieh(); }
+    }
+}

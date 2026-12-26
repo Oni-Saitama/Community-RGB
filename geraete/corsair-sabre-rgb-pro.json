@@ -1,0 +1,9 @@
+{
+  "name": "Corsair Sabre RGB Pro",
+  "hersteller": "Corsair",
+  "art": "maus",
+  "treiber": "corsair-maus",
+  "usb": "1b1c:1b79",
+  "geprueft": true,
+  "quelle": "OpenLinkHub (GPL-3.0)"
+}

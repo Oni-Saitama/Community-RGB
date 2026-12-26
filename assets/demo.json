@@ -1,0 +1,14 @@
+{"ram_mb":3.0,"einstellungen":{"geraete":{
+"corsair-k70-lux-rgb":{"licht":{"farbe":"#0000FF","ebenen":[{"effekt":"Welle","farbe":"#FF0000"}]},"hz":1000},
+"corsair-sabre-rgb-pro":{"stufe":1,"licht":{"farbe":"#8000FF"}},
+"asus-aura-argb-1872":{"leds":[30,0,0,0],"licht":{"effekt":"Regenbogen"}},
+"asus-rog-strix-z370-e":{"licht":{"effekt":"Atmen","farbe":"#00FFD0"}}}},
+"geraete":[
+{"id":"corsair-k70-lux-rgb","name":"Corsair K70 LUX RGB","hersteller":"Corsair","art":"tastatur","verbunden":true,"hz":1000,"kann":{"licht":true,"ebenen":true,"speichern":true,"hz":[125,250,500,1000]}},
+{"id":"corsair-sabre-rgb-pro","name":"Corsair Sabre RGB Pro","hersteller":"Corsair","art":"maus","verbunden":true,"hz":1000,"dpi":800,"kann":{"licht":true,"ebenen":true,"dpi":true,"hz":[125,250,500,1000,2000,4000,8000]}},
+{"id":"asus-rog-strix-z370-e","name":"ASUS ROG Strix Z370-E","hersteller":"ASUS","art":"mainboard","verbunden":true,"kann":{"licht":true,"pc_aus":true}},
+{"id":"corsair-vengeance-rgb-ddr4","name":"Corsair Vengeance RGB","hersteller":"Corsair","art":"ram","verbunden":false,"hinweis":"PawnIO fehlt"},
+{"id":"msi-rtx3080ti-gaming-x-trio","name":"MSI RTX 3080 Ti Gaming X Trio","hersteller":"MSI","art":"grafikkarte","verbunden":true,"kann":{"licht":true,"im_chip":true}},
+{"id":"asus-aura-argb-1872","name":"LED-Anschlüsse am Mainboard","hersteller":"ASUS","art":"strip","verbunden":true,"kann":{"licht":true,"anschluesse":4}},
+{"id":"razer-deathadder-v2","name":"Razer DeathAdder V2","hersteller":"Razer","art":"maus","verbunden":false,"ungeprueft":true,"wartet":true},
+{"id":"mchose-v9-pro","name":"MCHOSE V9 Pro","hersteller":"MCHOSE","art":"headset","verbunden":true,"akku":80,"klang":0,"kann":{"akku":true,"klang":["Spiel 1","Spiel 2","Musik"]}}]}

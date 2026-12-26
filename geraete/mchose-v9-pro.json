@@ -1,0 +1,10 @@
+{
+  "name": "MCHOSE V9 Pro",
+  "hersteller": "MCHOSE",
+  "art": "headset",
+  "treiber": "mchose-headset",
+  "usb": "291d:385d",
+  "ton": "MCHOSE V9",
+  "geprueft": true,
+  "quelle": "eigene Messung am Gerät, mchose-hub (MIT)"
+}

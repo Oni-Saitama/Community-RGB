@@ -1,0 +1,10 @@
+{
+  "name": "Corsair K70 LUX RGB",
+  "hersteller": "Corsair",
+  "art": "tastatur",
+  "treiber": "corsair-tastatur",
+  "usb": "1b1c:1b33",
+  "tasten": "corsair-k70-de",
+  "geprueft": true,
+  "quelle": "OpenRGB (GPL-2.0-or-later), OpenLinkHub (GPL-3.0)"
+}

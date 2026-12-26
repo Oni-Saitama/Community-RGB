@@ -1,0 +1,9 @@
+{
+  "name": "ASUS Aura Beleuchtungschip",
+  "hersteller": "ASUS",
+  "art": "mainboard",
+  "treiber": "asus-aura-chip",
+  "board_hersteller": "ASUSTeK COMPUTER INC.",
+  "geprueft": false,
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

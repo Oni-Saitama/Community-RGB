@@ -1,0 +1,7 @@
+{"gemeinsam": {"hersteller": "Corsair", "art": "headset", "treiber": "einfach", "variante": "void", "nutzung": "ffc5:0001", "quelle": "OpenRGB (GPL-2.0-or-later)"},
+"geraete": [
+{"id": "corsair-void-pro-wireless", "name": "Corsair Void Pro Wireless", "usb": "1b1c:0a14"},
+{"id": "corsair-void-pro-wireless-neuere", "name": "Corsair Void Pro Wireless (neuere)", "usb": "1b1c:0a1a"},
+{"id": "corsair-void-pro-usb", "name": "Corsair Void Pro USB", "usb": "1b1c:0a17"},
+{"id": "corsair-void-pro-usb-neuere", "name": "Corsair Void Pro USB (neuere)", "usb": "1b1c:0a1d"}
+]}

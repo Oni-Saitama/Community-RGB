@@ -1,0 +1,43 @@
+name: Device / Gerät
+description: Send a device file from Community RGB, or tell us how an untested device behaves. / Gerätedatei schicken oder berichten, wie ein ungeprüftes Gerät läuft.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping! You can write in **English or German**. / Danke für deine Hilfe! Du kannst auf **Deutsch oder Englisch** schreiben.
+
+        In Community RGB, open **Device missing?**, choose your device and click **Save file**. The file is in `Documents\Community RGB`.
+        In Community RGB **Gerät fehlt?** öffnen, Gerät wählen und auf **Datei speichern** klicken. Die Datei liegt in `Dokumente\Community RGB`.
+  - type: input
+    id: model
+    attributes:
+      label: Exact model / Genaues Modell
+      placeholder: Razer DeathAdder V2
+    validations:
+      required: true
+  - type: upload
+    id: file
+    attributes:
+      label: Device file / Gerätedatei
+      description: The .json file from Community RGB. It contains no serial numbers and no name. / Die .json-Datei aus Community RGB. Sie enthält keine Seriennummern und keinen Namen.
+    validations:
+      required: true
+      accept: ".json"
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happens after "Try it"? / Was passiert nach „Ausprobieren“?
+      options:
+        - Everything lights up in the right colours / Alles leuchtet in den richtigen Farben
+        - Wrong colours or only some LEDs / Falsche Farben oder nur ein Teil leuchtet
+        - Nothing happens / Es passiert nichts
+        - The PC froze or crashed / Der PC ist eingefroren oder abgestürzt
+        - I could not try it / Ich konnte es nicht ausprobieren
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? / Noch etwas?
+      description: For example which colour you set and what you saw. / Zum Beispiel, welche Farbe du eingestellt hast und was du gesehen hast.

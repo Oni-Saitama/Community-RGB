@@ -1,0 +1,10 @@
+{
+  "name": "ASUS ROG Strix Z370-E",
+  "hersteller": "ASUS",
+  "art": "mainboard",
+  "treiber": "asus-aura-chip",
+  "mainboard": "ROG STRIX Z370-E GAMING",
+  "chip": "AUMA0-E6K5-0104",
+  "geprueft": true,
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

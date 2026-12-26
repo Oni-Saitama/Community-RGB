@@ -1,0 +1,1154 @@
+msgid ""
+msgstr "Language: en\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Übersicht"
+msgstr "Overview"
+
+msgid "Geräte"
+msgstr "Devices"
+
+msgid "Programm"
+msgstr "Program"
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Treiber und Hilfe"
+msgstr "Drivers and help"
+
+msgid "Gerät fehlt?"
+msgstr "Device missing?"
+
+msgid "Beleuchtung"
+msgstr "Lighting"
+
+msgid "Der Hintergrunddienst läuft nicht"
+msgstr "The background service is not running"
+
+msgid "Noch ein Schritt: Community RGB einrichten"
+msgstr "One more step: set up Community RGB"
+
+msgid "Ohne ihn lassen sich die Geräte nicht steuern."
+msgstr "Your devices cannot be controlled without it."
+
+msgid "Richtet einen kleinen Dienst ein, der deine Geräte auch ohne offenes Fenster steuert. Windows fragt dafür nach Adminrechten."
+msgstr "Installs a small service that controls your devices even when this window is closed. Windows will ask for admin rights."
+
+msgid "Starten"
+msgstr "Start"
+
+msgid "Einrichten"
+msgstr "Set up"
+
+msgid "Effekt"
+msgstr "Effect"
+
+msgid "Deckkraft"
+msgstr "Opacity"
+
+msgid "Helligkeit"
+msgstr "Brightness"
+
+msgid "Tempo"
+msgstr "Speed"
+
+msgid "Farbe"
+msgstr "Color"
+
+msgid "Dieser Effekt leuchtet nicht."
+msgstr "This effect does not light up."
+
+msgid "Dieser Effekt nutzt alle Farben."
+msgstr "This effect uses all colors."
+
+msgid "Farbcode"
+msgstr "Color code"
+
+msgid "Effekte übereinander"
+msgstr "Layered effects"
+
+msgid "Nach oben"
+msgstr "Move up"
+
+msgid "Nach unten"
+msgstr "Move down"
+
+msgid "Entfernen"
+msgstr "Remove"
+
+msgid "Effekt darüberlegen"
+msgstr "Add effect on top"
+
+msgid "Ein anderes Programm steuert deine Geräte mit"
+msgstr "Another program is controlling your devices too"
+
+msgid "{} andere Programme steuern deine Geräte mit"
+msgstr "{} other programs are controlling your devices too"
+
+msgid "Dann flackert es oder Farben springen zurück. Die Hilfe zeigt Schritt für Schritt, was du tun kannst."
+msgstr "This causes flickering or colors that jump back. The help page shows step by step what you can do."
+
+msgid "Ansehen"
+msgstr "Show"
+
+msgid "Alle Geräte gleich"
+msgstr "Same for all devices"
+
+msgid "Eine Farbe und ein Effekt für alles"
+msgstr "One color and one effect for everything"
+
+msgid "Empfindlichkeit"
+msgstr "Sensitivity"
+
+msgid "Die DPI-Taste an der Maus schaltet diese Stufen der Reihe nach durch."
+msgstr "The DPI button on the mouse cycles through these levels."
+
+msgid "Stufe {}"
+msgstr "Level {}"
+
+msgid "DPI Stufe {}"
+msgstr "DPI level {}"
+
+msgid "Stufe {} entfernen"
+msgstr "Remove level {}"
+
+msgid "Stufe hinzufügen"
+msgstr "Add level"
+
+msgid "Stärke"
+msgstr "Strength"
+
+msgid "Akku"
+msgstr "Battery"
+
+msgid "Ausgeschaltet"
+msgstr "Turned off"
+
+msgid "Lädt"
+msgstr "Charging"
+
+msgid "Schalte das Headset ein und stelle es auf Funk (2,4 GHz)."
+msgstr "Turn the headset on and set it to wireless (2.4 GHz)."
+
+msgid "Schalte das Gerät ein. Der Stand erscheint nach spätestens einer Minute."
+msgstr "Turn the device on. The level appears within a minute."
+
+msgid "Den genauen Stand gibt es erst ohne Kabel."
+msgstr "The exact level is only available without the cable."
+
+msgid "Das Headset meldet nur 10-Prozent-Schritte."
+msgstr "The headset only reports steps of 10 percent."
+
+msgid "Klangmodus"
+msgstr "Sound mode"
+
+msgid "Wird im Headset gespeichert."
+msgstr "Saved in the headset."
+
+msgid "Lautstärke"
+msgstr "Volume"
+
+msgid "Kopfhörer"
+msgstr "Headphones"
+
+msgid "Mikrofon"
+msgstr "Microphone"
+
+msgid "Mikrofon stumm"
+msgstr "Mute microphone"
+
+msgid "Standardgerät"
+msgstr "Default device"
+
+msgid "Windows spielt den Ton gerade woanders ab"
+msgstr "Windows is currently playing sound somewhere else"
+
+msgid "Als Standard nutzen"
+msgstr "Use as default"
+
+msgid "Equalizer und Klang"
+msgstr "Equalizer and sound"
+
+msgid "Der Klangtreiber fehlt"
+msgstr "The sound driver is missing"
+
+msgid "Er wird mit der Software des Herstellers installiert."
+msgstr "It is installed with the maker's software."
+
+msgid "Treiber besorgen"
+msgstr "Get driver"
+
+msgid "Links die tiefen, rechts die hohen Töne"
+msgstr "Low tones on the left, high tones on the right"
+
+msgid "Vorlage"
+msgstr "Preset"
+
+msgid "Klang"
+msgstr "Sound"
+
+msgid "Raumklang"
+msgstr "Surround sound"
+
+msgid "Klang zurücksetzen"
+msgstr "Reset sound"
+
+msgid "Dieses Modell ist noch nicht geprüft"
+msgstr "This model has not been tested yet"
+
+msgid "Du probierst ein ungeprüftes Modell aus"
+msgstr "You are trying an untested model"
+
+msgid "Stimmt etwas nicht, schalte es hier wieder ab. Dann wird nichts mehr an das Gerät geschickt."
+msgstr "If something is wrong, turn it off again here. Nothing more will be sent to the device."
+
+msgid "Community RGB kennt die Technik, aber noch niemand hat es an diesem Modell getestet. Bis du zustimmst, wird nichts verändert."
+msgstr "Community RGB knows the technology, but nobody has tested it on this model yet. Nothing is changed until you agree."
+
+msgid " Dieses Teil hängt direkt am Mainboard. Falsche Befehle können hier im schlimmsten Fall Schaden anrichten. Schließe vorher alles, was du gerade bearbeitest."
+msgstr " This part is connected directly to the mainboard. In the worst case, wrong commands can cause damage here. Close anything you are working on first."
+
+msgid " Leuchtet es falsch, hilft meist Abschalten und neu Einstecken."
+msgstr " If the lighting is wrong, turning it off and plugging it in again usually helps."
+
+msgid "Ausprobieren"
+msgstr "Try it"
+
+msgid "Nicht mehr benutzen"
+msgstr "Stop using"
+
+msgid "Dieses Gerät ist gerade nicht erreichbar"
+msgstr "This device cannot be reached right now"
+
+msgid "Alle Geräte leuchten gerade gleich"
+msgstr "All devices currently use the same lighting"
+
+msgid "Farbe und Effekt stellst du in der Übersicht ein"
+msgstr "Set color and effect on the overview page"
+
+msgid "Einzeln steuern"
+msgstr "Control separately"
+
+msgid "Die Effekte laufen im Chip des Geräts, damit Spiele nicht ruckeln. Sie können deshalb etwas anders aussehen als in der Vorschau."
+msgstr "The effects run in the device's own chip so that games do not stutter. They may look slightly different from the preview."
+
+msgid "Abtastrate"
+msgstr "Polling rate"
+
+msgid "Wie oft das Gerät pro Sekunde Eingaben meldet (Hz)."
+msgstr "How often the device reports input per second (Hz)."
+
+msgid " Über 1000 Hz steigt die CPU-Last in Spielen spürbar."
+msgstr " Above 1000 Hz, CPU load in games rises noticeably."
+
+msgid "Farbe fest speichern"
+msgstr "Store color permanently"
+
+msgid "Dann leuchtet sie schon beim Start in dieser Farbe, auch ohne Programm"
+msgstr "It then lights up in this color right at startup, even without the program"
+
+msgid "Im Gerät speichern"
+msgstr "Save to device"
+
+msgid "Dunkel lassen, wenn der PC aus ist"
+msgstr "Keep dark while the PC is off"
+
+msgid "Speichert \"aus\" im Mainboard, damit im ausgeschalteten Zustand nichts leuchtet"
+msgstr "Saves \"off\" in the mainboard so that nothing lights up while the PC is off"
+
+msgid "Anschlüsse"
+msgstr "Connectors"
+
+msgid "Gib für jeden adressierbaren 5-Volt-Anschluss an, wie viele LEDs dranhängen. Die 12-Volt-Anschlüsse leuchten immer mit."
+msgstr "Enter how many LEDs are connected to each addressable 5 volt connector. The 12 volt connectors always light up too."
+
+msgid "Anschluss {}"
+msgstr "Connector {}"
+
+msgid "LEDs an Anschluss {}"
+msgstr "LEDs on connector {}"
+
+msgid "Dieses Gerät hast du selbst hinzugefügt"
+msgstr "You added this device yourself"
+
+msgid "Leuchtet es richtig, schicke die Datei weiter. Dann funktioniert es auch bei anderen."
+msgstr "If it lights up correctly, pass the file on. Then it will work for others too."
+
+msgid "Weitergeben"
+msgstr "Share"
+
+msgid "Gilt für alle Geräte"
+msgstr "Applies to all devices"
+
+msgid "Wenn du nicht am PC bist"
+msgstr "When you are away"
+
+msgid "LEDs dimmen, wenn die Bildschirme ausgehen"
+msgstr "Dim LEDs when the screens turn off"
+
+msgid "Wann das ist, stellst du in Windows unter Energie ein"
+msgstr "You set the time in the Windows power settings"
+
+msgid "LEDs dimmen"
+msgstr "Dim LEDs"
+
+msgid "Helligkeit dann"
+msgstr "Brightness then"
+
+msgid "Energie-Einstellungen öffnen"
+msgstr "Open power settings"
+
+msgid "Beim Herunterfahren"
+msgstr "When shutting down"
+
+msgid "Mainboard dunkel, wenn der PC aus ist"
+msgstr "Mainboard dark while the PC is off"
+
+msgid "Speichert \"aus\" im Mainboard"
+msgstr "Saves \"off\" in the mainboard"
+
+msgid "Mainboard dunkel"
+msgstr "Mainboard dark"
+
+msgid "Alles ausschalten"
+msgstr "Turn everything off"
+
+msgid "Schaltet auch Tastatur und Maus dunkel"
+msgstr "Also turns off keyboard and mouse lighting"
+
+msgid "Sprache"
+msgstr "Language"
+
+msgid "Automatisch nimmt die Sprache von Windows"
+msgstr "Automatic uses the language of Windows"
+
+msgid "Automatisch"
+msgstr "Automatic"
+
+msgid "Kostenlos und offen unter der GPL-3.0. Ohne Garantie, auch ohne die der Marktreife. Du darfst das Programm weitergeben und ändern, solange der Quelltext offen bleibt."
+msgstr "Free and open source under the GPL-3.0. Without any warranty, not even of merchantability. You may share and change the program as long as the source code stays open."
+
+msgid "Wie die Geräte gesteuert werden, stammt zum großen Teil aus OpenRGB, OpenLinkHub und HeadsetControl. Danke dafür! Oberfläche mit Slint, Zugriff auf Mainboard und RAM mit PawnIO."
+msgstr "How the devices are controlled comes largely from OpenRGB, OpenLinkHub and HeadsetControl. Thank you! Interface made with Slint, access to mainboard and RAM through PawnIO."
+
+msgid "Was deine Geräte brauchen und welche Programme sich mit Community RGB in die Quere kommen"
+msgstr "What your devices need and which programs get in the way of Community RGB"
+
+msgid "Treiber und Software"
+msgstr "Drivers and software"
+
+msgid "Die Knöpfe öffnen nur die offiziellen Seiten der Hersteller in deinem Browser."
+msgstr "The buttons only open the makers' official pages in your browser."
+
+msgid "Andere Beleuchtungsprogramme"
+msgstr "Other lighting programs"
+
+msgid "Auf diesem PC stört gerade keins."
+msgstr "None is getting in the way on this PC."
+
+msgid "Zwei Programme für dasselbe Gerät stören sich gegenseitig."
+msgstr "Two programs for the same device interfere with each other."
+
+msgid "Neu suchen"
+msgstr "Search again"
+
+msgid "Windows: Installierte Apps"
+msgstr "Windows: Installed apps"
+
+msgid "Dein Gerät fehlt?"
+msgstr "Is your device missing?"
+
+msgid "Gerät hinzufügen"
+msgstr "Add device"
+
+msgid "Text kopieren"
+msgstr "Copy text"
+
+msgid "Kopiert"
+msgstr "Copied"
+
+msgid "Aus Zwischenablage einfügen"
+msgstr "Paste from clipboard"
+
+msgid "Zum Gerät"
+msgstr "Go to device"
+
+msgid "Datei speichern"
+msgstr "Save file"
+
+msgid "Das Programm verschickt nie etwas von selbst. In der Datei stehen nur Modell, Kennungen und Anschlüsse, keine Seriennummern und kein Name."
+msgstr "The program never sends anything by itself. The file only contains model, IDs and connections, no serial numbers and no names."
+
+msgid "{} verringern"
+msgstr "Decrease {}"
+
+msgid "{} erhöhen"
+msgstr "Increase {}"
+
+msgid "Farbkreis"
+msgstr "Color wheel"
+
+msgid "Ein"
+msgstr "On"
+
+msgid "Aus"
+msgstr "Off"
+
+msgid "Statisch"
+msgstr "Static"
+
+msgid "Atmen"
+msgstr "Breathing"
+
+msgid "Welle"
+msgstr "Wave"
+
+msgid "Farbwechsel"
+msgstr "Color cycle"
+
+msgid "Regenbogen"
+msgstr "Rainbow"
+
+msgid "Lauflicht"
+msgstr "Chase"
+
+msgid "Funkeln"
+msgstr "Twinkle"
+
+msgid "Blinken"
+msgstr "Blink"
+
+msgid "Grundeffekt"
+msgstr "Base effect"
+
+msgid "Deckkraft {} %"
+msgstr "Opacity {} %"
+
+msgid "Tastatur"
+msgstr "Keyboard"
+
+msgid "Maus"
+msgstr "Mouse"
+
+msgid "Mainboard"
+msgstr "Mainboard"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "Grafikkarte"
+msgstr "Graphics card"
+
+msgid "LED-Strip"
+msgstr "LED strip"
+
+msgid "Headset"
+msgstr "Headset"
+
+msgid "Mauspad"
+msgstr "Mouse pad"
+
+msgid "Zubehör"
+msgstr "Accessory"
+
+msgid "{} (am Kabel)"
+msgstr "{} (wired)"
+
+msgid "{} (Funk)"
+msgstr "{} (wireless)"
+
+msgid "{} (neuere)"
+msgstr "{} (newer)"
+
+msgid "Das Fenster lässt sich nicht öffnen:\n\n{}"
+msgstr "The window cannot be opened:\n\n{}"
+
+msgid "Dienst läuft nicht"
+msgstr "Service not running"
+
+msgid "Dienst läuft, {} MB RAM"
+msgstr "Service running, {} MB RAM"
+
+msgid "Nicht verbunden"
+msgstr "Not connected"
+
+msgid "Verbunden"
+msgstr "Connected"
+
+msgid "Kein bekanntes Gerät gefunden"
+msgstr "No known device found"
+
+msgid "{} von {} Geräten verbunden"
+msgstr "{} of {} devices connected"
+
+msgid "Nicht geprüft"
+msgstr "Untested"
+
+msgid "Akku {} %"
+msgstr "Battery {} %"
+
+msgid "Wird verbunden …"
+msgstr "Connecting …"
+
+msgid "An echter Hardware geprüft sind bisher: {}. Dazu kennt Community RGB {} weitere Geräte: Tastaturen, Mäuse, Headsets, RAM, Grafikkarten und Mainboards der großen Marken, dazu alle mit dem Windows-Standard „Dynamische Beleuchtung“. Die hat noch niemand bestätigt, deshalb fragt es dort vorher nach."
+msgstr "Tested on real hardware so far: {}. Community RGB also knows {} more devices: keyboards, mice, headsets, RAM, graphics cards and mainboards of the big brands, plus everything that supports the Windows standard “Dynamic Lighting”. Nobody has confirmed those yet, so it asks you first."
+
+msgid "Spiel 1"
+msgstr "Game 1"
+
+msgid "Spiel 2"
+msgstr "Game 2"
+
+msgid "Hebt Schüsse und Schritte hervor. Gut für schnelle Shooter."
+msgstr "Emphasizes shots and footsteps. Good for fast shooters."
+
+msgid "Hebt die Umgebungsgeräusche hervor. Gut für große Schlachten."
+msgstr "Emphasizes ambient sounds. Good for large battles."
+
+msgid "Ausgewogen und detailreich. Gut für Musik."
+msgstr "Balanced and detailed. Good for music."
+
+msgid "Mehr Höhen"
+msgstr "More treble"
+
+msgid "Macht den Ton klarer, zu viel klingt scharf"
+msgstr "Makes the sound clearer, too much sounds harsh"
+
+msgid "Stimmen hervorheben"
+msgstr "Emphasize voices"
+
+msgid "Für Filme und Gespräche"
+msgstr "For movies and conversations"
+
+msgid "Musik"
+msgstr "Music"
+
+msgid "Gespräche"
+msgstr "Speech"
+
+msgid "Gleichmäßige Lautstärke"
+msgstr "Even volume"
+
+msgid "Leises wird lauter, Lautes leiser"
+msgstr "Quiet parts get louder, loud parts quieter"
+
+msgid "Lautstärke begrenzen"
+msgstr "Limit volume"
+
+msgid "Dämpft dauerhaft sehr lauten Ton"
+msgstr "Always softens very loud sound"
+
+msgid "Spiel und Musik"
+msgstr "Games and music"
+
+msgid "Film"
+msgstr "Movie"
+
+msgid "Klein"
+msgstr "Small"
+
+msgid "Mittel"
+msgstr "Medium"
+
+msgid "Groß"
+msgstr "Large"
+
+msgid "Virtueller 7.1-Klang"
+msgstr "Virtual 7.1 sound"
+
+msgid "Für Filme und Spiele mit Geschichte, nicht für Shooter"
+msgstr "For movies and story games, not for shooters"
+
+msgid "Stereo auf alle Seiten verteilen"
+msgstr "Spread stereo to all sides"
+
+msgid "Für Musik und Videos, wirkt nur mit 7.1-Klang"
+msgstr "For music and videos, only works with 7.1 sound"
+
+msgid "KI-Rauschfilter"
+msgstr "AI noise filter"
+
+msgid "Filtert Tastatur und Hintergrund heraus"
+msgstr "Filters out keyboard and background"
+
+msgid "Dauergeräusche dämpfen"
+msgstr "Reduce constant noise"
+
+msgid "Zum Beispiel Lüfter oder Klimaanlage"
+msgstr "For example fans or air conditioning"
+
+msgid "Übersteuern verhindern"
+msgstr "Prevent clipping"
+
+msgid "Wenn du laut sprichst"
+msgstr "When you speak loudly"
+
+msgid "Monster"
+msgstr "Monster"
+
+msgid "Cartoon"
+msgstr "Cartoon"
+
+msgid "Mann"
+msgstr "Man"
+
+msgid "Frau"
+msgstr "Woman"
+
+msgid "Stimme verstellen"
+msgstr "Change voice"
+
+msgid "Die anderen hören dich verändert"
+msgstr "Others hear a changed voice"
+
+msgid "Neutral"
+msgstr "Neutral"
+
+msgid "Schritte"
+msgstr "Footsteps"
+
+msgid "Bass"
+msgstr "Bass"
+
+msgid "Viel Bass"
+msgstr "Heavy bass"
+
+msgid "Stimmen"
+msgstr "Voices"
+
+msgid "Kleiner signierter Treiber für den Zugriff auf Mainboard und RAM. Für Tastatur, Maus und Grafikkarte nicht nötig."
+msgstr "Small signed driver for access to mainboard and RAM. Not needed for keyboard, mouse and graphics card."
+
+msgid "Herunterladen"
+msgstr "Download"
+
+msgid "Zur Download-Seite"
+msgstr "Go to download page"
+
+msgid "NVIDIA-Grafiktreiber"
+msgstr "NVIDIA graphics driver"
+
+msgid "AMD-Grafiktreiber"
+msgstr "AMD graphics driver"
+
+msgid "Nötig für die Beleuchtung der Grafikkarte."
+msgstr "Needed for the lighting of the graphics card."
+
+msgid "Bringt den Klangtreiber für Equalizer, Raumklang und Mikrofon mit. Danach muss es nicht mehr laufen."
+msgstr "Includes the sound driver for equalizer, surround sound and microphone. It does not have to keep running afterwards."
+
+msgid "https://www.nvidia.com/de-de/drivers/"
+msgstr "https://www.nvidia.com/en-us/drivers/"
+
+msgid "https://www.amd.com/de/support/download/drivers.html"
+msgstr "https://www.amd.com/en/support/download/drivers.html"
+
+msgid "Fehlt"
+msgstr "Missing"
+
+msgid "Installiert {}"
+msgstr "Installed {}"
+
+msgid "Gefunden"
+msgstr "Found"
+
+msgid "Nicht gefunden"
+msgstr "Not found"
+
+msgid "Anleitung ansehen"
+msgstr "Show instructions"
+
+msgid "Windows Dynamische Beleuchtung"
+msgstr "Windows Dynamic Lighting"
+
+msgid "Steuert oft auch Lüfter und Pumpen. Wenn du dort Kurven eingestellt hast, behalte das Programm und schalte nur die Beleuchtung darin aus."
+msgstr "Often controls fans and pumps too. If you have set up fan curves there, keep the program and only turn off its lighting."
+
+msgid "Öffne unten \"Windows: Installierte Apps\"."
+msgstr "Open \"Windows: Installed apps\" below."
+
+msgid "Suche das Programm, klicke auf die drei Punkte und dann auf \"Deinstallieren\"."
+msgstr "Find the program, click the three dots and then \"Uninstall\"."
+
+msgid "Starte den PC neu."
+msgstr "Restart the PC."
+
+msgid "Schalte in iCUE eigene Tastenbelegungen ab, die du noch brauchst, oder schreibe sie dir auf. Community RGB hat keine Makros."
+msgstr "Turn off your own key assignments in iCUE, or write down the ones you still need. Community RGB has no macros."
+
+msgid "Beende iCUE: Rechtsklick auf das Symbol neben der Uhr, dann \"Beenden\"."
+msgstr "Close iCUE: right-click the icon next to the clock, then \"Quit\"."
+
+msgid "Öffne unten \"Windows: Installierte Apps\", suche \"iCUE\" und wähle \"Deinstallieren\"."
+msgstr "Open \"Windows: Installed apps\" below, find \"iCUE\" and choose \"Uninstall\"."
+
+msgid "Beende OpenRGB: Rechtsklick auf das Symbol neben der Uhr, dann \"Exit\"."
+msgstr "Close OpenRGB: right-click the icon next to the clock, then \"Exit\"."
+
+msgid "Nur zum Entpacken geladen? Dann lösche einfach den Ordner."
+msgstr "Using the portable version? Then simply delete the folder."
+
+msgid "Installiert? Öffne unten \"Windows: Installierte Apps\", suche \"OpenRGB\" und wähle \"Deinstallieren\"."
+msgstr "Installed? Open \"Windows: Installed apps\" below, find \"OpenRGB\" and choose \"Uninstall\"."
+
+msgid "Startet es weiter mit Windows, entferne es im Task-Manager unter \"Autostart von Apps\"."
+msgstr "If it still starts with Windows, remove it in Task Manager under \"Startup apps\"."
+
+msgid "Auf ASUS-Laptops besser behalten, dort steuert es auch Lüfter und Leistung. Am PC gilt das nur, wenn du die Lüfter damit regelst."
+msgstr "Better keep it on ASUS laptops, where it also controls fans and performance. On a desktop PC this only matters if you use it to control your fans."
+
+msgid "ASUS rät davon ab, es über die Windows-Einstellungen zu entfernen. Es bleiben sonst Dienste zurück."
+msgstr "ASUS advises against removing it through the Windows settings, because services would be left behind."
+
+msgid "Öffne unten die Anleitung von ASUS und lade dort das \"Armoury Crate Uninstall Tool\"."
+msgstr "Open the ASUS instructions below and download the \"Armoury Crate Uninstall Tool\" there."
+
+msgid "Entpacke die Datei und starte das Programm darin."
+msgstr "Extract the file and start the program inside."
+
+msgid "Starte den PC neu. Klappt es nicht, starte das Werkzeug danach noch einmal."
+msgstr "Restart the PC. If it did not work, run the tool again afterwards."
+
+msgid "Anleitung von ASUS"
+msgstr "ASUS instructions"
+
+msgid "Eigene Tastenbelegungen und Makros funktionieren danach nicht mehr."
+msgstr "Your own key assignments and macros will stop working."
+
+msgid "Enthält auch das Mischpult Sonar für den Ton."
+msgstr "Also contains the Sonar audio mixer."
+
+msgid "Nicht deinstallieren: Mit ihm verschwindet auch der Klangtreiber, den Equalizer und Raumklang brauchen."
+msgstr "Do not uninstall: this would also remove the sound driver needed for equalizer and surround sound."
+
+msgid "Beende MCHOSE HUB: Rechtsklick auf das Symbol neben der Uhr, dann \"Beenden\"."
+msgstr "Close MCHOSE HUB: right-click the icon next to the clock, then \"Quit\"."
+
+msgid "Öffne den Task-Manager (Strg+Umschalt+Esc) und dort \"Autostart von Apps\"."
+msgstr "Open Task Manager (Ctrl+Shift+Esc) and go to \"Startup apps\"."
+
+msgid "Klicke mit rechts auf \"MCHOSE HUB\" und wähle \"Deaktivieren\". Das spart Arbeitsspeicher."
+msgstr "Right-click \"MCHOSE HUB\" and choose \"Disable\". This saves memory."
+
+msgid "Öffne unten die Windows-Einstellung."
+msgstr "Open the Windows setting below."
+
+msgid "Schalte \"Dynamische Beleuchtung auf meinen Geräten verwenden\" aus."
+msgstr "Turn off \"Use Dynamic Lighting on my devices\"."
+
+msgid "Dynamische Beleuchtung öffnen"
+msgstr "Open Dynamic Lighting"
+
+msgid "Behalten, aber nicht mehr automatisch starten lassen."
+msgstr "Keep it, but stop it from starting automatically."
+
+msgid "Nur ausschalten, wenn Farben zurückspringen. Windows steuert damit manche neueren Geräte selbst."
+msgstr "Only turn it off if colors jump back. Windows uses it to control some newer devices itself."
+
+msgid "Steuert dieselben Geräte wie Community RGB. Nutze nur eins von beiden."
+msgstr "Controls the same devices as Community RGB. Use only one of the two."
+
+msgid "Community RGB steuert deine {}-Geräte. Du kannst es deinstallieren."
+msgstr "Community RGB controls your {} devices. You can uninstall it."
+
+msgid "Nur entfernen, wenn Community RGB deine {}-Geräte in der Übersicht zeigt."
+msgstr "Only remove it if Community RGB shows your {} devices on the overview page."
+
+msgid "USB-Gerät"
+msgstr "USB device"
+
+msgid "Kennung {}"
+msgstr "ID {}"
+
+msgid "Grafikkarte, RAM oder Mainboard"
+msgstr "Graphics card, RAM or mainboard"
+
+msgid "Der Dienst antwortet nicht"
+msgstr "The service does not respond"
+
+msgid "Der Ordner Dokumente fehlt"
+msgstr "The Documents folder is missing"
+
+msgid "Gespeichert unter {}"
+msgstr "Saved as {}"
+
+msgid "Das hat nicht geklappt: {}"
+msgstr "That did not work: {}"
+
+msgid "Das hat nicht geklappt:"
+msgstr "That did not work:"
+
+msgid "{} fehlt. Bitte zuerst die ganze ZIP-Datei entpacken."
+msgstr "{} is missing. Please extract the whole ZIP file first."
+
+msgid "Steuert die Beleuchtung von Tastatur, Maus, Mainboard, RAM und Grafikkarte."
+msgstr "Controls the lighting of keyboard, mouse, mainboard, RAM and graphics card."
+
+msgid "Der Dienst startet nicht: {}"
+msgstr "The service does not start: {}"
+
+msgid "Beleuchtung und Geräte steuern"
+msgstr "Control lighting and devices"
+
+msgid "{} öffnen"
+msgstr "Open {}"
+
+msgid "{}: lädt"
+msgstr "{}: charging"
+
+msgid "Beleuchtung an"
+msgstr "Lighting on"
+
+msgid "Symbol ausblenden"
+msgstr "Hide icon"
+
+msgid "In der Zwischenablage ist keine Gerätedatei"
+msgstr "There is no device file in the clipboard"
+
+msgid "Die Gerätedatei hat einen Fehler: {}"
+msgstr "The device file has an error: {}"
+
+msgid "Selbst hinzufügen lassen sich nur USB-Geräte mit einer Kennung wie 1234:abcd"
+msgstr "Only USB devices with an ID like 1234:abcd can be added"
+
+msgid "In der Gerätedatei fehlen Name, Hersteller oder Quelle"
+msgstr "The device file has no name, maker or source"
+
+msgid "Dieses Gerät kennt Community RGB schon, und es ist geprüft"
+msgstr "Community RGB already knows this device, and it has been tested"
+
+msgid "Die Tastenanordnung in der Gerätedatei gibt es nicht"
+msgstr "The key layout in the device file does not exist"
+
+msgid "Die Angaben in der Gerätedatei passen nicht zum Treiber"
+msgstr "The details in the device file do not match the driver"
+
+msgid "Diesen Treiber gibt es nicht für eigene Geräte"
+msgstr "This driver is not available for your own devices"
+
+msgid "Die Gerätedatei hat zu viele Pakete"
+msgstr "The device file has too many packets"
+
+msgid "Fehler im Paket \"{}\" bei \"{}\""
+msgstr "Error in packet \"{}\" at \"{}\""
+
+msgid "Es sind schon zu viele eigene Geräte gespeichert"
+msgstr "Too many custom devices are already saved"
+
+msgid "Das ist kein selbst hinzugefügtes Gerät"
+msgstr "This is not a device you added yourself"
+
+msgid "Das Gerät ist nicht verbunden"
+msgstr "The device is not connected"
+
+msgid "Anfrage zu lang"
+msgstr "Request too long"
+
+msgid "Nicht angeschlossen"
+msgstr "Not plugged in"
+
+msgid "Gerät antwortet nicht"
+msgstr "The device does not respond"
+
+msgid "Das Gerät antwortet nicht. Ist es eingeschaltet?"
+msgstr "The device does not respond. Is it turned on?"
+
+msgid "Das Gerät antwortet nicht"
+msgstr "The device does not respond"
+
+msgid "Bericht zu lang"
+msgstr "Report too long"
+
+msgid "Zeitüberschreitung beim Schreiben"
+msgstr "Writing took too long"
+
+msgid "Grafikkarte antwortet nicht"
+msgstr "The graphics card does not respond"
+
+msgid "Mainboard antwortet nicht"
+msgstr "The mainboard does not respond"
+
+msgid "Karte nicht gefunden"
+msgstr "Card not found"
+
+msgid "Beleuchtungschip nicht gefunden"
+msgstr "Lighting chip not found"
+
+msgid "Beleuchtungschip nicht erkannt"
+msgstr "Lighting chip not recognized"
+
+msgid "Unbekannter Beleuchtungschip"
+msgstr "Unknown lighting chip"
+
+msgid "Unbekannter Beleuchtungschip {}"
+msgstr "Unknown lighting chip {}"
+
+msgid "Kein Beleuchtungschip gefunden. Wahrscheinlich hat dieser RAM kein Licht"
+msgstr "No lighting chip found. This RAM probably has no lights"
+
+msgid "Das Mainboard meldet keine Anschlüsse für LEDs"
+msgstr "The mainboard reports no LED connectors"
+
+msgid "Das Mainboard verrät nicht, welche LEDs es hat"
+msgstr "The mainboard does not say which LEDs it has"
+
+msgid "Unglaubwürdige Angaben vom Mainboard: {} LEDs, {} Anschlüsse"
+msgstr "Implausible values from the mainboard: {} LEDs, {} connectors"
+
+msgid "Unglaubwürdige Anzahl Lampen: {}"
+msgstr "Implausible number of lamps: {}"
+
+msgid "{} meldet eine unglaubwürdige Zahl von LEDs: {}"
+msgstr "{} reports an implausible number of LEDs: {}"
+
+msgid "Das Gerät beschreibt seine Lampen nicht vollständig"
+msgstr "The device does not describe its lamps completely"
+
+msgid "Beleuchtetes Gerät {}"
+msgstr "Illuminated device {}"
+
+msgid "Unerwartete Berichtslänge"
+msgstr "Unexpected report length"
+
+msgid "Kein Gerät mit dem Empfänger verbunden"
+msgstr "No device connected to the receiver"
+
+msgid "Das Gerät am Empfänger ({}) ist noch nicht bekannt"
+msgstr "The device on the receiver ({}) is not known yet"
+
+msgid "RAM-Beleuchtung nicht gefunden"
+msgstr "RAM lighting not found"
+
+msgid "Die Tastatur antwortet nicht. Bitte einmal neu einstecken"
+msgstr "The keyboard does not respond. Please plug it in again"
+
+msgid "Tastenanordnung fehlt"
+msgstr "Key layout missing"
+
+msgid "Unbekannter Befehl"
+msgstr "Unknown command"
+
+msgid "Unbekannter Treiber {}"
+msgstr "Unknown driver {}"
+
+msgid "Das kann dieses Gerät nicht"
+msgstr "This device cannot do that"
+
+msgid "Die Firmware der Beleuchtung ist zu alt"
+msgstr "The lighting firmware is too old"
+
+msgid "Das Mainboard {} ist noch nicht bekannt"
+msgstr "The mainboard {} is not known yet"
+
+msgid "Die Firmware dieser Riegel ist zu alt. Corsair iCUE kann sie einmalig aktualisieren"
+msgstr "The firmware of these modules is too old. Corsair iCUE can update it once"
+
+msgid "Unbekannter Corsair-RAM {}"
+msgstr "Unknown Corsair RAM {}"
+
+msgid "SMBus-Anschluss nicht erreichbar"
+msgstr "SMBus not available"
+
+msgid "PawnIO fehlt"
+msgstr "PawnIO is missing"
+
+msgid "Adminrechte fehlen"
+msgstr "Admin rights are missing"
+
+msgid "PawnIO-Fehler {}"
+msgstr "PawnIO error {}"
+
+msgid "PawnIO-Modul nicht ladbar ({})"
+msgstr "PawnIO module cannot be loaded ({})"
+
+msgid "PawnIO ist zu alt"
+msgstr "PawnIO is too old"
+
+msgid "SMBus-Fehler"
+msgstr "SMBus error"
+
+msgid "keine Antwort"
+msgstr "no answer"
+
+msgid "Suche läuft …"
+msgstr "Searching …"
+
+msgid "Logitech Lightspeed-Empfänger"
+msgstr "Logitech Lightspeed receiver"
+
+msgid "Corsair Slipstream-Empfänger"
+msgstr "Corsair Slipstream receiver"
+
+msgid "LED-Anschlüsse am Mainboard"
+msgstr "LED connectors on the mainboard"
+
+msgid "Corsair Vengeance RGB Pro SL und DDR5"
+msgstr "Corsair Vengeance RGB Pro SL and DDR5"
+
+msgid "{} (Empfänger)"
+msgstr "{} (receiver)"
+
+msgid "Hier bringst du es Schritt für Schritt zum Leuchten. Programmieren musst du nicht."
+msgstr "Get it to light up step by step. You do not need to program anything."
+
+msgid "1. Wähle dein Gerät"
+msgstr "1. Choose your device"
+
+msgid "Nicht dabei?"
+msgstr "Not in the list?"
+
+msgid "Stecke es mit Kabel oder Funkempfänger ein und suche neu. Über Bluetooth geht es nicht. Fertig getestete Geräte stehen nur links in der Liste."
+msgstr "Connect it by cable or wireless receiver and search again. Bluetooth does not work. Devices that are already tested only appear in the list on the left."
+
+msgid "2. Schau zuerst links in die Liste"
+msgstr "2. First look at the list on the left"
+
+msgid "Steht deine Grafikkarte, dein RAM oder dein Mainboard links unter \"Geräte\", ist es schon eingebaut. Öffne es dort und klicke auf \"Ausprobieren\". Dann bist du hier fertig."
+msgstr "If your graphics card, RAM or mainboard appears on the left under \"Devices\", it is already supported. Open it there and click \"Try it\". Then you are done here."
+
+msgid "2. Probiere es aus"
+msgstr "2. Try it out"
+
+msgid "Gute Nachricht: Dieses Gerät ist schon eingebaut, es hat nur noch niemand getestet. Eine KI brauchst du nicht."
+msgstr "Good news: this device is already supported, but nobody has tested it yet. You do not need an AI."
+
+msgid "Öffne das Gerät und klicke auf \"Ausprobieren\""
+msgstr "Open the device and click \"Try it\""
+
+msgid "Stelle nacheinander Rot, Grün und Blau ein"
+msgstr "Set red, green and blue one after the other"
+
+msgid "Leuchtet jedes Mal das ganze Gerät in der richtigen Farbe, ist alles gut."
+msgstr "If the whole device lights up in the right colour each time, all is well."
+
+msgid "Klappt es nicht?"
+msgstr "Not working?"
+
+msgid "Eine KI kann den Fehler suchen. Schreib ihr genau, was du siehst."
+msgstr "An AI can look for the problem. Tell it exactly what you see."
+
+msgid "Mit KI weitermachen"
+msgstr "Continue with an AI"
+
+msgid "2. Frage eine KI"
+msgstr "2. Ask an AI"
+
+msgid "Die KI sucht im Internet, wie dein Gerät gesteuert wird, und schreibt eine kleine Gerätedatei."
+msgstr "The AI searches the web for how your device is controlled and writes a small device file."
+
+msgid "Kopiere den fertigen Text"
+msgstr "Copy the prepared text"
+
+msgid "Darin steht, welches Gerät du hast und was die KI tun soll."
+msgstr "It says which device you have and what the AI should do."
+
+msgid "Öffne eine KI"
+msgstr "Open an AI"
+
+msgid "Nimm eine, die im Internet suchen kann. Die Knöpfe öffnen nur die Webseite, eingefügt wird nichts von selbst."
+msgstr "Use one that can search the web. The buttons only open the website, nothing is pasted automatically."
+
+msgid "Füge den Text dort ein"
+msgstr "Paste the text there"
+
+msgid "Klicke in das Textfeld, drücke Strg + V und dann Enter. Fragt die KI nach dem Modell, schau auf die Unterseite des Geräts."
+msgstr "Click the text box, press Ctrl + V and then Enter. If the AI asks for the model, look at the underside of the device."
+
+msgid "Kopiere die Antwort"
+msgstr "Copy the answer"
+
+msgid "Am Ende schickt die KI einen Kasten mit Code. Klicke an dem Kasten auf \"Kopieren\"."
+msgstr "At the end the AI sends a box with code. Click \"Copy\" at that box."
+
+msgid "3. Probiere es aus"
+msgstr "3. Try it out"
+
+msgid "Füge die Antwort hier ein"
+msgstr "Paste the answer here"
+
+msgid "Das Programm prüft sie zuerst. Nimm nur Dateien, deren Herkunft du kennst: Falsche Befehle können ein Gerät stören."
+msgstr "The program checks it first. Only use files if you know where they come from: wrong commands can upset a device."
+
+msgid "Schreib der KI diese Meldung. Sie bessert die Datei aus, danach fügst du die neue Antwort hier ein."
+msgstr "Send this message to the AI. It will correct the file, then paste the new answer here."
+
+msgid "Die KI findet nichts"
+msgstr "The AI finds nothing"
+
+msgid "Dann geht es noch nicht. Lass sie nichts raten. Speichere trotzdem unten die Datei, damit ein Entwickler weitermachen kann."
+msgstr "Then it is not possible yet. Do not let it guess. Still save the file below so that a developer can continue."
+
+msgid "Die Farben sind falsch oder nur ein Teil leuchtet"
+msgstr "The colours are wrong or only part of it lights up"
+
+msgid "Schreib der KI, welche Farbe du eingestellt hast und was du siehst. Füge ihre neue Antwort wieder oben ein."
+msgstr "Tell the AI which colour you set and what you see. Paste its new answer above again."
+
+msgid "Es passiert gar nichts"
+msgstr "Nothing happens at all"
+
+msgid "Beende andere Beleuchtungsprogramme, stecke das Gerät neu ein und versuche es noch einmal."
+msgstr "Close other lighting programs, plug the device in again and give it another try."
+
+msgid "Das Gerät reagiert seltsam"
+msgstr "The device behaves strangely"
+
+msgid "Öffne es links in der Liste, klicke auf \"Entfernen\" und stecke es neu ein."
+msgstr "Open it in the list on the left, click \"Remove\" and plug it in again."
+
+msgid "3. Hilf den anderen"
+msgstr "3. Help the others"
+
+msgid "4. Hilf den anderen"
+msgstr "4. Help the others"
+
+msgid "Schon eingebaut, nur noch ausprobieren (Kennung {})"
+msgstr "Already supported, just try it (ID {})"
+
+msgid "Noch nicht eingebaut (Kennung {})"
+msgstr "Not supported yet (ID {})"
+
+msgid "Stecken fest im PC"
+msgstr "Built into the PC"
+
+msgid "Passt! Das Gerät ist hinzugefügt."
+msgstr "All good! The device has been added."
+
+msgid "Zur Sicherheit abgeschaltet"
+msgstr "Switched off for safety"
+
+msgid "Beim letzten Ausprobieren ist der PC oder das Programm stehen geblieben. Seitdem wird nichts mehr an das Gerät geschickt. Versuche es nur noch einmal, wenn der Absturz sicher einen anderen Grund hatte."
+msgstr "The last time you tried it, the PC or the program stopped working. Since then nothing is sent to the device. Only try again if you are sure the crash had another cause."
+
+msgid "Noch einmal versuchen"
+msgstr "Try again"
+
+msgid "Der Absturzschutz lässt sich nicht speichern"
+msgstr "The crash protection cannot be saved"
+
+msgid "Vielleicht nötig"
+msgstr "May be needed"
+
+msgid "Nicht nötig"
+msgstr "Not needed"
+
+msgid "Kleiner signierter Treiber. Erst damit kann Community RGB nachsehen, ob sich dein Mainboard steuern lässt."
+msgstr "Small signed driver. Community RGB needs it to check whether your mainboard can be controlled."
+
+msgid "Fehlt das Teil links, kann es nur ein Entwickler einbauen, denn falsche Befehle könnten dort Schaden anrichten. Schicke uns dafür die Kennungen aus deinem PC."
+msgstr "If the part is missing on the left, only a developer can add it, because wrong commands could cause damage there. Send us the IDs from your PC for that."
+
+msgid "Schick uns das Ergebnis, auch wenn alles klappt. Dann funktioniert das Gerät bald auch bei anderen."
+msgstr "Send us the result, even if everything works. Then the device can soon work for others too."
+
+msgid "Speichere die Datei"
+msgstr "Save the file"
+
+msgid "Schicke sie über GitHub"
+msgstr "Send it with GitHub"
+
+msgid "Ziehe die Datei in das Formular und wähle aus, was passiert ist. Du brauchst ein kostenloses GitHub-Konto, und deine Meldung ist öffentlich."
+msgstr "Drag the file into the form and choose what happened. You need a free GitHub account, and your report is public."
+
+msgid "Formular öffnen"
+msgstr "Open the form"

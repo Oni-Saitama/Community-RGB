@@ -1,0 +1,9 @@
+{
+  "name": "LED-Anschlüsse am Mainboard",
+  "hersteller": "ASUS",
+  "art": "strip",
+  "treiber": "asus-aura-usb",
+  "usb": "0b05:1872",
+  "geprueft": true,
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

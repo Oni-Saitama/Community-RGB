@@ -1,0 +1,23 @@
+{"gemeinsam": {"art": "ram", "treiber": "ram", "quelle": "OpenRGB (GPL-2.0-or-later)"},
+"geraete": [
+{"id": "corsair-vengeance-rgb-pro", "name": "Corsair Vengeance RGB Pro", "hersteller": "Corsair", "ram": "CMW", "variante": "corsair"},
+{"id": "corsair-vengeance-rgb-pro-sl-und-ddr5", "name": "Corsair Vengeance RGB Pro SL und DDR5", "hersteller": "Corsair", "ram": "CMH", "variante": "corsair"},
+{"id": "corsair-vengeance-rgb-rs", "name": "Corsair Vengeance RGB RS", "hersteller": "Corsair", "ram": "CMG", "variante": "corsair"},
+{"id": "corsair-dominator-platinum-rgb", "name": "Corsair Dominator Platinum RGB", "hersteller": "Corsair", "ram": "CMT", "variante": "corsair"},
+{"id": "corsair-dominator-titanium-rgb", "name": "Corsair Dominator Titanium RGB", "hersteller": "Corsair", "ram": "CMP", "variante": "corsair"},
+{"id": "g-skill-rgb-ddr4", "name": "G.Skill RGB (DDR4)", "hersteller": "G.Skill", "ram": "F4-", "variante": "ene"},
+{"id": "g-skill-rgb-ddr5", "name": "G.Skill RGB (DDR5)", "hersteller": "G.Skill", "ram": "F5-", "variante": "ene"},
+{"id": "adata-xpg-rgb-ddr4", "name": "ADATA XPG RGB (DDR4)", "hersteller": "ADATA", "ram": "AX4U", "variante": "ene"},
+{"id": "adata-xpg-rgb-ddr5", "name": "ADATA XPG RGB (DDR5)", "hersteller": "ADATA", "ram": "AX5U", "variante": "ene"},
+{"id": "klevv-rgb-ddr4", "name": "Klevv RGB (DDR4)", "hersteller": "Klevv", "ram": "KD4", "variante": "ene"},
+{"id": "klevv-rgb-ddr5", "name": "Klevv RGB (DDR5)", "hersteller": "Klevv", "ram": "KD5", "variante": "ene"},
+{"id": "t-force-rgb-ddr4", "name": "T-Force RGB (DDR4)", "hersteller": "TeamGroup", "ram": "TEAMGROUP-UD4", "variante": "ene-xtreem"},
+{"id": "t-force-rgb-ddr5", "name": "T-Force RGB (DDR5)", "hersteller": "TeamGroup", "ram": "TEAMGROUP-UD5", "variante": "ene"},
+{"id": "crucial-ballistix-rgb", "name": "Crucial Ballistix RGB", "hersteller": "Crucial", "ram": "BL", "variante": "crucial"},
+{"id": "kingston-fury-rgb-ddr4", "name": "Kingston FURY RGB (DDR4)", "hersteller": "Kingston", "ram": "KF4", "variante": "fury-ddr4"},
+{"id": "kingston-fury-rgb-ddr5", "name": "Kingston FURY RGB (DDR5)", "hersteller": "Kingston", "ram": "KF5", "variante": "fury-ddr5"},
+{"id": "hyperx-rgb-ddr4", "name": "HyperX RGB (DDR4)", "hersteller": "HyperX", "ram": "HX4", "variante": "hyperx"},
+{"id": "patriot-viper-rgb", "name": "Patriot Viper RGB", "hersteller": "Patriot", "ram": "PVR4", "variante": "viper"},
+{"id": "patriot-viper-steel-rgb", "name": "Patriot Viper Steel RGB", "hersteller": "Patriot", "ram": "PVSR4", "variante": "viper-steel"},
+{"id": "gigabyte-aorus-rgb-memory", "name": "Gigabyte AORUS RGB Memory", "hersteller": "Gigabyte", "ram": "GP-A", "variante": "gigabyte"}
+]}

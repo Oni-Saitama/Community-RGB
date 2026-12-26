@@ -1,0 +1,11 @@
+{
+  "name": "Intel Arc A770 Limited Edition",
+  "hersteller": "Intel",
+  "art": "grafikkarte",
+  "treiber": "einfach",
+  "variante": "arc",
+  "usb": "2516:01b5",
+  "teil": "&mi_01",
+  "nutzung": "ff00:",
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

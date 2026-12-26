@@ -1,0 +1,35 @@
+name: Bug / Fehler
+description: Something does not work. / Etwas funktioniert nicht.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in **English or German**. / Du kannst auf **Deutsch oder Englisch** schreiben.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect? / Was passiert, und was hast du erwartet?
+      description: You can drop pictures here. Check them for private information first. / Bilder kannst du hier hineinziehen. Prüfe vorher, ob etwas Privates zu sehen ist.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too? / Wie können wir es nachmachen?
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: See Settings, at the bottom. / Steht unten in den Einstellungen.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Affected devices and Windows version / Betroffene Geräte und Windows-Version
+      placeholder: Corsair K70 LUX RGB, Windows 11

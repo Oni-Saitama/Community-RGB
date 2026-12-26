@@ -1,0 +1,9 @@
+{
+  "name": "MSI RTX 3080 Ti Gaming X Trio",
+  "hersteller": "MSI",
+  "art": "grafikkarte",
+  "treiber": "msi-gpu",
+  "pci": "10de:2208/1462:389b",
+  "geprueft": true,
+  "quelle": "OpenRGB (GPL-2.0-or-later)"
+}

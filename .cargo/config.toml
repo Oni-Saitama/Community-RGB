@@ -1,0 +1,3 @@
+# Keine Visual-C++-Laufzeit auf dem PC des Nutzers nötig
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

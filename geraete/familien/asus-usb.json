@@ -1,0 +1,11 @@
+{"gemeinsam": {"hersteller": "ASUS", "quelle": "OpenRGB (GPL-2.0-or-later)"},
+"geraete": [
+{"id": "asus-aura-argb-1867", "name": "LED-Anschlüsse am Mainboard", "art": "strip", "treiber": "asus-aura-usb", "usb": "0b05:1867"},
+{"id": "asus-aura-argb-18a3", "name": "LED-Anschlüsse am Mainboard", "art": "strip", "treiber": "asus-aura-usb", "usb": "0b05:18a3"},
+{"id": "asus-aura-argb-18a5", "name": "LED-Anschlüsse am Mainboard", "art": "strip", "treiber": "asus-aura-usb", "usb": "0b05:18a5"},
+{"id": "asus-aura-board-18f3", "name": "ASUS Aura Mainboard", "art": "mainboard", "treiber": "asus-aura-board", "usb": "0b05:18f3"},
+{"id": "asus-aura-board-1939", "name": "ASUS Aura Mainboard", "art": "mainboard", "treiber": "asus-aura-board", "usb": "0b05:1939"},
+{"id": "asus-aura-board-19af", "name": "ASUS Aura Mainboard", "art": "mainboard", "treiber": "asus-aura-board", "usb": "0b05:19af", "nutzung": "ff72:00a1"},
+{"id": "asus-aura-board-1aa6", "name": "ASUS Aura Mainboard", "art": "mainboard", "treiber": "asus-aura-board", "usb": "0b05:1aa6"},
+{"id": "asus-aura-board-1bed", "name": "ASUS Aura Mainboard", "art": "mainboard", "treiber": "asus-aura-board", "usb": "0b05:1bed"}
+]}
