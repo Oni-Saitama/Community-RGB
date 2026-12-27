@@ -7,6 +7,8 @@ Programm. Kostenlos, offen, ohne Konto und ohne Werbung. Es verschickt nie etwas
 
 ![Übersicht aller Geräte](docs/uebersicht.png)
 
+*Die Bilder zeigen Beispielgeräte.*
+
 > [!WARNING]
 > **Das ist eine Testversion.** Rund 1.460 Geräte sind eingebaut, aber erst 7 davon an echter Hardware bestätigt.
 > Das Programm fragt, bevor es etwas an ein ungeprüftes Gerät schickt. Benutzung auf eigene Gefahr.
@@ -37,19 +39,21 @@ Entfernen geht wie bei jedem Programm über die Windows-Einstellungen, Installie
 
 ## Geräte
 
-| Komponente | Getestet mit |
+| Komponente | Hersteller |
 |---|---|
-| Tastaturen | Corsair K70 LUX RGB |
-| Mäuse | Corsair Sabre RGB Pro |
-| Mainboards | ASUS ROG Strix Z370-E |
-| LED-Strips | Anschlüsse am ASUS ROG Strix Z370-E |
-| RAM | Corsair Vengeance RGB (DDR4) |
-| NVIDIA-Grafikkarten | MSI RTX 3080 Ti Gaming X Trio |
-| AMD- und Intel-Grafikkarten | noch nicht getestet |
-| Headsets | MCHOSE V9 Pro |
-| Mauspads und Zubehör | noch nicht getestet |
+| Tastaturen | Corsair, HyperX, Logitech, Razer, SteelSeries |
+| Mäuse | Corsair, HyperX, Logitech, Razer, SteelSeries |
+| Mainboards | ASRock, ASUS, Gigabyte, MSI |
+| LED-Strips am Mainboard | ASUS |
+| RAM | ADATA, Corsair, Crucial, G.Skill, Gigabyte, HyperX, Kingston, Klevv, Patriot, Team Group |
+| NVIDIA-Grafikkarten | ASUS, Colorful, EVGA, Gainward, Gigabyte, MSI, NVIDIA, Palit, PNY |
+| AMD-Grafikkarten | ASRock, ASUS, Gigabyte, MSI, PowerColor, Sapphire |
+| Intel-Grafikkarten | Intel |
+| Headsets | Corsair, HyperX, Logitech, MCHOSE, Razer, SteelSeries |
+| Mauspads und Zubehör | Corsair, HyperX, Logitech, Razer, SteelSeries |
 
-Alle anderen Modelle sind noch nicht getestet. Die ganze Liste steht im Ordner [`geraete`](geraete).
+USB-Geräte mit dem Windows-Standard „Dynamische Beleuchtung“ gehen bei jedem Hersteller. Nicht jedes Modell ist dabei, und die
+meisten sind noch nicht getestet. Die ganze Liste steht im Ordner [`geraete`](geraete).
 
 ## Dein Gerät fehlt oder ist ungeprüft?
 

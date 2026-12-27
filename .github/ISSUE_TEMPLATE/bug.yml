@@ -32,4 +32,4 @@ body:
     id: hardware
     attributes:
       label: Affected devices and Windows version / Betroffene Geräte und Windows-Version
-      placeholder: Corsair K70 LUX RGB, Windows 11
+      placeholder: Razer DeathAdder V2, Windows 11

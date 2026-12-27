@@ -7,6 +7,8 @@ Free, open source, no account, no ads. It never sends anything on its own.
 
 ![Overview of all devices](docs/overview.png)
 
+*The pictures show example devices.*
+
 > [!WARNING]
 > **This is a test version.** About 1,460 devices are built in, but only 7 of them have been confirmed on real hardware.
 > The program asks before it sends anything to an untested device. Use it at your own risk.
@@ -37,19 +39,21 @@ To uninstall, use Installed apps in the Windows settings, as for any other progr
 
 ## Devices
 
-| Component | Tested with |
+| Component | Makers |
 |---|---|
-| Keyboards | Corsair K70 LUX RGB |
-| Mice | Corsair Sabre RGB Pro |
-| Mainboards | ASUS ROG Strix Z370-E |
-| LED strips | connectors of the ASUS ROG Strix Z370-E |
-| RAM | Corsair Vengeance RGB (DDR4) |
-| NVIDIA graphics cards | MSI RTX 3080 Ti Gaming X Trio |
-| AMD and Intel graphics cards | not tested yet |
-| Headsets | MCHOSE V9 Pro |
-| Mouse mats and accessories | not tested yet |
+| Keyboards | Corsair, HyperX, Logitech, Razer, SteelSeries |
+| Mice | Corsair, HyperX, Logitech, Razer, SteelSeries |
+| Mainboards | ASRock, ASUS, Gigabyte, MSI |
+| LED strips on the mainboard | ASUS |
+| RAM | ADATA, Corsair, Crucial, G.Skill, Gigabyte, HyperX, Kingston, Klevv, Patriot, Team Group |
+| NVIDIA graphics cards | ASUS, Colorful, EVGA, Gainward, Gigabyte, MSI, NVIDIA, Palit, PNY |
+| AMD graphics cards | ASRock, ASUS, Gigabyte, MSI, PowerColor, Sapphire |
+| Intel graphics cards | Intel |
+| Headsets | Corsair, HyperX, Logitech, MCHOSE, Razer, SteelSeries |
+| Mouse mats and accessories | Corsair, HyperX, Logitech, Razer, SteelSeries |
 
-All other models are not tested yet. The full list is in the folder [`geraete`](geraete).
+USB devices with the Windows standard "Dynamic Lighting" are supported from any maker. Not every model is included, and most are not
+tested yet. The full list is in the folder [`geraete`](geraete).
 
 ## Your device is missing or untested?
 

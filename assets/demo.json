@@ -1,14 +1,153 @@
-{"ram_mb":3.0,"einstellungen":{"geraete":{
-"corsair-k70-lux-rgb":{"licht":{"farbe":"#0000FF","ebenen":[{"effekt":"Welle","farbe":"#FF0000"}]},"hz":1000},
-"corsair-sabre-rgb-pro":{"stufe":1,"licht":{"farbe":"#8000FF"}},
-"asus-aura-argb-1872":{"leds":[30,0,0,0],"licht":{"effekt":"Regenbogen"}},
-"asus-rog-strix-z370-e":{"licht":{"effekt":"Atmen","farbe":"#00FFD0"}}}},
-"geraete":[
-{"id":"corsair-k70-lux-rgb","name":"Corsair K70 LUX RGB","hersteller":"Corsair","art":"tastatur","verbunden":true,"hz":1000,"kann":{"licht":true,"ebenen":true,"speichern":true,"hz":[125,250,500,1000]}},
-{"id":"corsair-sabre-rgb-pro","name":"Corsair Sabre RGB Pro","hersteller":"Corsair","art":"maus","verbunden":true,"hz":1000,"dpi":800,"kann":{"licht":true,"ebenen":true,"dpi":true,"hz":[125,250,500,1000,2000,4000,8000]}},
-{"id":"asus-rog-strix-z370-e","name":"ASUS ROG Strix Z370-E","hersteller":"ASUS","art":"mainboard","verbunden":true,"kann":{"licht":true,"pc_aus":true}},
-{"id":"corsair-vengeance-rgb-ddr4","name":"Corsair Vengeance RGB","hersteller":"Corsair","art":"ram","verbunden":false,"hinweis":"PawnIO fehlt"},
-{"id":"msi-rtx3080ti-gaming-x-trio","name":"MSI RTX 3080 Ti Gaming X Trio","hersteller":"MSI","art":"grafikkarte","verbunden":true,"kann":{"licht":true,"im_chip":true}},
-{"id":"asus-aura-argb-1872","name":"LED-Anschlüsse am Mainboard","hersteller":"ASUS","art":"strip","verbunden":true,"kann":{"licht":true,"anschluesse":4}},
-{"id":"razer-deathadder-v2","name":"Razer DeathAdder V2","hersteller":"Razer","art":"maus","verbunden":false,"ungeprueft":true,"wartet":true},
-{"id":"mchose-v9-pro","name":"MCHOSE V9 Pro","hersteller":"MCHOSE","art":"headset","verbunden":true,"akku":80,"klang":0,"kann":{"akku":true,"klang":["Spiel 1","Spiel 2","Musik"]}}]}
+{
+ "ram_mb": 3.0,
+ "einstellungen": {
+  "geraete": {
+   "logitech-g512": {
+    "licht": {
+     "farbe": "#0000FF",
+     "ebenen": [
+      {
+       "effekt": "Welle",
+       "farbe": "#FF0000"
+      }
+     ]
+    },
+    "hz": 1000
+   },
+   "logitech-g203-lightsync": {
+    "stufe": 1,
+    "licht": {
+     "farbe": "#8000FF"
+    }
+   },
+   "asus-aura-argb-1867": {
+    "leds": [
+     30,
+     0,
+     0,
+     0
+    ],
+    "licht": {
+     "effekt": "Regenbogen"
+    }
+   },
+   "gigabyte-b450-aorus-elite": {
+    "licht": {
+     "effekt": "Atmen",
+     "farbe": "#00FFD0"
+    }
+   },
+   "amd-73bf-1da2-e439": {
+    "licht": {
+     "farbe": "#FF5000"
+    }
+   },
+   "g-skill-rgb-ddr5": {
+    "licht": {
+     "farbe": "#00FF40"
+    }
+   }
+  }
+ },
+ "geraete": [
+  {
+   "id": "logitech-g512",
+   "name": "Logitech G512",
+   "hersteller": "Logitech",
+   "art": "tastatur",
+   "verbunden": true,
+   "hz": 1000,
+   "kann": {
+    "licht": true,
+    "ebenen": true,
+    "hz": [
+     125,
+     250,
+     500,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "logitech-g203-lightsync",
+   "name": "Logitech G203 Lightsync",
+   "hersteller": "Logitech",
+   "art": "maus",
+   "verbunden": true,
+   "hz": 1000,
+   "dpi": 800,
+   "kann": {
+    "licht": true,
+    "ebenen": true,
+    "dpi": true,
+    "hz": [
+     125,
+     250,
+     500,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "gigabyte-b450-aorus-elite",
+   "name": "Gigabyte B450 AORUS ELITE",
+   "hersteller": "Gigabyte",
+   "art": "mainboard",
+   "verbunden": true,
+   "kann": {
+    "licht": true
+   }
+  },
+  {
+   "id": "g-skill-rgb-ddr5",
+   "name": "G.Skill RGB (DDR5)",
+   "hersteller": "G.Skill",
+   "art": "ram",
+   "verbunden": true,
+   "kann": {
+    "licht": true
+   }
+  },
+  {
+   "id": "amd-73bf-1da2-e439",
+   "name": "Sapphire Radeon RX 6800 Nitro+",
+   "hersteller": "Sapphire",
+   "art": "grafikkarte",
+   "verbunden": true,
+   "kann": {
+    "licht": true
+   }
+  },
+  {
+   "id": "asus-aura-argb-1867",
+   "name": "LED-Anschlüsse am Mainboard",
+   "hersteller": "ASUS",
+   "art": "strip",
+   "verbunden": true,
+   "kann": {
+    "licht": true,
+    "anschluesse": 4
+   }
+  },
+  {
+   "id": "hyperx-pulsefire-surge",
+   "name": "HyperX Pulsefire Surge",
+   "hersteller": "HyperX",
+   "art": "maus",
+   "verbunden": false,
+   "ungeprueft": true,
+   "wartet": true
+  },
+  {
+   "id": "steelseries-arctis-7x",
+   "name": "SteelSeries Arctis 7X",
+   "hersteller": "SteelSeries",
+   "art": "headset",
+   "verbunden": true,
+   "akku": 80,
+   "kann": {
+    "akku": true
+   }
+  }
+ ]
+}
