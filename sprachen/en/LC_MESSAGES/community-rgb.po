@@ -922,6 +922,9 @@ msgstr "RAM lighting not found"
 msgid "Die Tastatur antwortet nicht. Bitte einmal neu einstecken"
 msgstr "The keyboard does not respond. Please plug it in again"
 
+msgid "Die Tastatur hat sich aufgehängt und startet neu"
+msgstr "The keyboard has frozen and is restarting"
+
 msgid "Tastenanordnung fehlt"
 msgstr "Key layout missing"
 
