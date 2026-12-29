@@ -21,6 +21,8 @@ pub struct Bericht {
     alles: Value,
     /// USB-Geräte, die noch nicht geprüft sind
     usb: Vec<Value>,
+    /// Dasselbe für fest eingebaute Teile, als Ids
+    fest: Vec<String>,
 }
 
 /// Der Dienst weiß, was im PC steckt. Mit --geraete liest er nur und beendet sich gleich wieder.
@@ -53,12 +55,14 @@ fn zeige(a: &App, alles: Value) {
     let mut usb: Vec<Value> = alles["usb"].as_array().into_iter().flatten().filter(|g| eintrag(g).is_none_or(|e| !e.geprueft)).cloned().collect();
     usb.sort_by_key(|g| eintrag(g).is_some());
     let mut zeilen: Vec<Fehlend> = usb.iter().map(|g| Fehlend {
-        name: match text(g, "name") { "" => t("USB-Gerät"), n => n.into() }.into(),
+        name: match (eintrag(g), text(g, "name")) { (Some(e), _) => t(&e.name), (_, "") => t("USB-Gerät"), (_, n) => n.into() }.into(),
         text: t(&if eintrag(g).is_some() { format!("Schon eingebaut, nur noch ausprobieren (Kennung {})", text(g, "usb")) } else { format!("Noch nicht eingebaut (Kennung {})", text(g, "usb")) }).into(),
     }).collect();
-    zeilen.push(Fehlend { name: t("Grafikkarte, RAM oder Mainboard").into(), text: t("Stecken fest im PC").into() });
+    let teile: Vec<_> = a.a.borrow().iter().flat_map(|s| &s.geraete).filter(|g| g.ungeprueft && bekannt.iter().any(|e| e.id == g.id && e.usb.is_none())).cloned().collect();
+    zeilen.extend(teile.iter().map(|g| Fehlend { name: t(&g.name).into(), text: t("Schon eingebaut, nur noch ausprobieren").into() }));
+    zeilen.push(Fehlend { name: t("Grafikkarte, RAM oder Mainboard").into(), text: t("Steckt fest im PC und fehlt in dieser Liste").into() });
     fuelle(&a.m.fehlende, zeilen);
-    a.bericht.replace(Bericht { alles, usb });
+    a.bericht.replace(Bericht { alles, usb, fest: teile.into_iter().map(|g| g.id).collect() });
     waehle(a, 0);
 }
 
@@ -66,7 +70,8 @@ pub fn waehle(a: &App, i: usize) {
     let (api, b) = (a.win.global::<crate::Api>(), a.bericht.borrow());
     let geraet = b.usb.get(i);
     api.set_fehlt_prompt(geraet.map(|g| prompt(g, if englisch() { "English" } else { "German" }, &t("Aus Zwischenablage einfügen"), &t("Ausprobieren"))).unwrap_or_default().into());
-    api.set_fehlt(Fehlt { wahl: i as i32, intern: geraet.is_none(), bekannt: geraet.and_then(|g| Some(eintrag(&katalog::alle(), g)?.id.as_str().into())).unwrap_or_default(), ..Default::default() });
+    let bekannt = match geraet { Some(g) => eintrag(&katalog::alle(), g).map(|e| e.id.clone()), None => b.fest.get(i - b.usb.len()).cloned() };
+    api.set_fehlt(Fehlt { wahl: i as i32, intern: geraet.is_none(), bekannt: bekannt.unwrap_or_default().into(), ..Default::default() });
 }
 
 fn prompt(geraet: &Value, sprache: &str, einfuegen: &str, probieren: &str) -> String {
@@ -175,7 +180,7 @@ mod tests {
         // Das Beispiel im Text muss das Programm auch annehmen
         let beispiel = PROMPT.split("```json").nth(2).unwrap();
         assert_eq!(katalog::lies_eigenes(beispiel).unwrap().bild.len(), 2);
-        let b = Bericht { alles: json!({ "mainboard": "X", "usb": [g.clone()] }), usb: vec![g] };
+        let b = Bericht { alles: json!({ "mainboard": "X", "usb": [g.clone()] }), usb: vec![g], fest: vec![] };
         assert_eq!(inhalt(&b, 0, None).0, "1038-9999");
         assert_eq!(inhalt(&b, 1, None).1, json!({ "mainboard": "X" }));
     }

@@ -1,24 +1,39 @@
-//! Corsair-Tastaturen der K65-, K68-, K70- und Strafe-Reihe mit dem älteren Protokoll. Befehle nach OpenRGB und OpenLinkHub.
-use super::{Arbeiter, Treiber};
+//! Corsair-Tastaturen der K65-, K68-, K70- und Strafe-Reihe mit dem älteren Protokoll. Befehle nach OpenRGB, OpenLinkHub und ckb-next.
+use super::{Arbeiter, Treiber, sperre};
 use crate::hid::Hid;
 use crate::kanal::Erg;
 use gemeinsam::katalog;
 use gemeinsam::modell::*;
 use gemeinsam::rechner::Bild;
-use std::sync::Arc;
-use std::time::Duration;
+use std::sync::mpsc::RecvTimeoutError;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 /// Tastennummern, die es bei der jeweiligen Reihe nicht gibt, für US-Tastaturen und für europäische mit großer Enter-Taste
 const LUECKEN_US: &[u8] = &[0x31, 0x3F, 0x41, 0x42, 0x51, 0x53, 0x55, 0x6F, 0x7E, 0x7F, 0x80, 0x81];
 const LUECKEN_ISO: &[u8] = &[0x3F, 0x41, 0x42, 0x50, 0x53, 0x55, 0x6F, 0x78, 0x7E, 0x7F, 0x80, 0x81];
 const LUECKEN_ISO_MK2: &[u8] = &[0x3F, 0x41, 0x42, 0x50, 0x53, 0x55, 0x6F, 0x78, 0x79, 0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F, 0x80, 0x81];
 
+/// So lange bekommt eine neu verbundene Tastatur nichts geschickt: Windows und Spiele fragen sie dann gerade ab, siehe `pruefe`.
+const RUHE: Duration = Duration::from_secs(3);
+/// Eine gesunde Tastatur antwortet in wenigen Millisekunden
+const GEDULD: Duration = Duration::from_millis(250);
+/// Hilft der Neustart nicht, soll die Tastatur wenigstens zum Tippen taugen
+const NEUSTARTS_JE_MINUTE: usize = 6;
+static NEUSTARTS: Mutex<Vec<Instant>> = Mutex::new(vec![]);
+
 struct Tastatur {
     a: Arc<Arbeiter>,
-    hid: Hid,
+    hid: Arc<Hid>,
     /// LED-Nummer und Lage
     tasten: Vec<(u8, f64)>,
     kanal: [Vec<u8>; 3],
+    ruhe_bis: Instant,
+    pruefe_ab: Instant,
+    /// Das Bild in `kanal` ist noch nicht gesendet
+    offen: bool,
+    /// Die Tastatur nimmt schon Licht per Software an
+    bereit: bool,
 }
 
 pub fn oeffne(a: &Arc<Arbeiter>) -> Erg<Box<dyn Treiber>> {
@@ -39,14 +54,14 @@ pub fn oeffne(a: &Arc<Arbeiter>) -> Erg<Box<dyn Treiber>> {
             hid.schreibe(0, &[&[0x07, 0x40, 0x1E, 0x00], teil])?;
         }
     }
-    hid.schreibe(0, &[&[0x07, 0x05, 0x02, 0x00, 0x03]])?; // Beleuchtung per Software, Tasten bleiben normal
     let k = katalog::tasten(e.tasten.as_deref().unwrap_or_default()).ok_or("Tastenanordnung fehlt")?;
     let leds = if e.variante == "freigabe-k95" { 168 } else { 144 };
     let tasten = k.tasten.iter().filter(|t| (t.led as usize) < leds).map(|t| (t.led, k.lage(t))).collect();
     a.melde(|i| {
         i.kann = Kann { licht: true, ebenen: true, speichern: true, hz: vec![125, 250, 500, 1000], ..Default::default() };
     });
-    Ok(Box::new(Tastatur { a: a.clone(), hid, tasten, kanal: std::array::from_fn(|_| vec![0; leds]) }))
+    let jetzt = Instant::now();
+    Ok(Box::new(Tastatur { a: a.clone(), hid: Arc::new(hid), tasten, kanal: std::array::from_fn(|_| vec![0; leds]), ruhe_bis: jetzt + RUHE, pruefe_ab: jetzt, offen: false, bereit: false }))
 }
 
 /// Die Tastatur antwortet darauf in Millisekunden oder, bis sie neu eingesteckt wird, gar nicht.
@@ -71,7 +86,57 @@ fn freigaben(luecken: &[u8]) -> Vec<u8> {
     (0..=u8::MAX).filter(|n| !luecken.contains(n)).take(120).flat_map(|n| [n, 0xC0]).collect()
 }
 
+/// Merkt sich einen Neustart, falls in der letzten Minute noch einer frei war.
+fn neustart_frei(bisher: &mut Vec<Instant>, jetzt: Instant) -> bool {
+    bisher.retain(|t| jetzt.duration_since(*t) < Duration::from_secs(60));
+    let frei = bisher.len() < NEUSTARTS_JE_MINUTE;
+    if frei {
+        bisher.push(jetzt);
+    }
+    frei
+}
+
 impl Tastatur {
+    /// Trifft ein Lichtpaket genau mit einer Abfrage eines anderen Programms zusammen, beantwortet die K70 LUX keine Abfrage mehr,
+    /// bis sie neu startet. Windows wartet dann jedes Mal 5 Sekunden, Spiele starten dadurch minutenlang nicht.
+    /// Verhindern lässt sich das nicht, aber Lichtpakete nimmt sie weiter an, auch den Befehl zum Neustart.
+    fn pruefe(&mut self) -> Erg<()> {
+        let jetzt = Instant::now();
+        // Nur an geprüften Modellen ist bekannt, dass der Neustart klappt
+        if !self.a.eintrag.geprueft || jetzt < self.pruefe_ab {
+            return Ok(());
+        }
+        self.pruefe_ab = jetzt + Duration::from_millis(100);
+        let (hid, (fertig, warte)) = (self.hid.clone(), std::sync::mpsc::channel());
+        std::thread::Builder::new().stack_size(128 * 1024).spawn(move || fertig.send(hid.name())).map_err(|e| e.to_string())?;
+        if warte.recv_timeout(GEDULD) != Err(RecvTimeoutError::Timeout) {
+            return Ok(());
+        }
+        if !neustart_frei(&mut sperre(&NEUSTARTS), jetzt) {
+            // Die hängende Abfrage braucht 5 Sekunden, vorher keine weitere stellen
+            self.pruefe_ab = jetzt + Duration::from_secs(6);
+            return Ok(());
+        }
+        self.hid.schreibe(0, &[&[0x07, 0x02, 0x01]])?; // schneller Neustart. 0xAA statt 0x01 wäre der Bootloader
+        Err("Die Tastatur hat sich aufgehängt und startet neu".into())
+    }
+
+    fn sende(&mut self) -> Erg<()> {
+        if !self.offen || Instant::now() < self.ruhe_bis {
+            return Ok(());
+        }
+        if !self.bereit {
+            self.hid.schreibe(0, &[&[0x07, 0x05, 0x02, 0x00, 0x03]])?; // Beleuchtung per Software, Tasten bleiben normal
+            self.bereit = true;
+        }
+        for k in 0..3 {
+            self.strom(k)?;
+            self.hid.schreibe(0, &[&[0x07, 0x28, k as u8 + 1, 0x03, if k == 2 { 2 } else { 1 }]])?;
+        }
+        self.offen = false;
+        Ok(())
+    }
+
     fn strom(&self, k: usize) -> Erg<()> {
         for (nr, teil) in (1u8..).zip(self.kanal[k].chunks(60)) {
             self.hid.schreibe(0, &[&[0x7F, nr, teil.len() as u8, 0], teil])?;
@@ -100,11 +165,18 @@ impl Treiber for Tastatur {
                 kanal[led as usize] = wert;
             }
         }
-        for k in 0..3 {
-            self.strom(k)?;
-            self.hid.schreibe(0, &[&[0x07, 0x28, k as u8 + 1, 0x03, if k == 2 { 2 } else { 1 }]])?;
-        }
-        Ok(())
+        self.offen = true;
+        self.sende()?;
+        self.pruefe()
+    }
+
+    fn puls(&mut self) -> Erg<()> {
+        self.sende()?;
+        self.pruefe()
+    }
+
+    fn pause(&self) -> Duration {
+        Duration::from_secs(1)
     }
 
     fn befehl(&mut self, b: &Befehl) -> Erg<()> {
@@ -130,6 +202,14 @@ impl Drop for Tastatur {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn begrenzt_die_neustarts() {
+        let (mut bisher, start) = (vec![], Instant::now());
+        assert!((0..NEUSTARTS_JE_MINUTE).all(|_| neustart_frei(&mut bisher, start)));
+        assert!(!neustart_frei(&mut bisher, start + Duration::from_secs(59)));
+        assert!(neustart_frei(&mut bisher, start + Duration::from_secs(60)));
+    }
 
     #[test]
     fn gibt_genau_120_tasten_frei() {

@@ -1,7 +1,7 @@
 //! Findet die Geräte, hält die Einstellungen, verteilt sie und beantwortet Anfragen der Oberfläche.
 use crate::geraete::{Arbeiter, altes_board, asus_aura, lampen, pruefe_eigenes, sperre};
 use crate::kanal::{Erg, Kanal, OHNE_ENDE};
-use crate::{amd, hid, nvidia, probe, system};
+use crate::{hid, probe, system};
 use gemeinsam::katalog;
 use gemeinsam::leitung;
 use gemeinsam::modell::*;
@@ -130,8 +130,8 @@ impl Zentrale {
             return;
         }
         let usb = hid::pfade();
-        let (board, ram, karten): (_, _, Vec<String>) = if alles {
-            (system::mainboard(), system::ram(), nvidia::karten().into_iter().map(|k| k.pci).chain(amd::karten().into_iter().map(|k| k.pci)).collect())
+        let (board, ram, karten) = if alles {
+            (system::mainboard(), system::ram(), system::karten())
         } else {
             Default::default()
         };
@@ -146,7 +146,7 @@ impl Zentrale {
         for mut e in liste.into_iter().chain(selbst) {
             let da = eigene.contains(&e.id)
                 || chip.as_ref() == Some(&e.id)
-                || e.usb.as_ref().is_some_and(|u| { let k = hid::kennung(u); usb.iter().any(|p| p.contains(&k)) })
+                || e.usb.as_ref().is_some_and(|u| angesteckt(u, &usb))
                 || e.mainboard.as_ref().is_some_and(|m| *m == board)
                 || e.ram.as_ref().is_some_and(|r| ram.iter().any(|n| n.starts_with(r.as_str())))
                 || e.pci.as_ref().is_some_and(|p| karten.contains(p));
@@ -158,6 +158,11 @@ impl Zentrale {
             }
         }
         s.arbeiter.sort_by_key(|a| (a.eintrag.art as u8, a.eintrag.id.clone()));
+        // Bei ruhigem Licht wird nichts gesendet, das Abstecken fiele sonst nicht auf und das Licht bliebe danach aus.
+        // Eine leere Liste heißt eher, dass Windows gerade nicht antwortet
+        if !usb.is_empty() {
+            s.arbeiter.iter().filter(|a| a.info().verbunden && a.eintrag.usb.as_ref().is_some_and(|u| !angesteckt(u, &usb))).for_each(|a| a.verbinde_neu());
+        }
         // Neu Eingestecktes sofort verbinden
         s.arbeiter.iter().filter(|a| a.eintrag.usb.is_some() && !a.info().verbunden).for_each(|a| a.wecke());
     }
@@ -324,6 +329,11 @@ impl Zentrale {
     }
 }
 
+fn angesteckt(usb: &str, pfade: &[String]) -> bool {
+    let k = hid::kennung(usb);
+    pfade.iter().any(|p| p.contains(&k))
+}
+
 fn schreibe(e: &Einstellungen) -> Erg<()> {
     let neu = datei().with_extension("neu");
     let text = serde_json::to_string_pretty(e).map_err(|f| f.to_string())?;
@@ -397,6 +407,13 @@ fn horche_auf_geraete(an: &Sender<Nachricht>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn erkennt_abgestecktes() {
+        let da = [r"\\?\hid#vid_1b1c&pid_1b33&mi_01#7&0&0000#x".to_string()];
+        assert!(angesteckt("1B1C:1B33", &da));
+        assert!(!angesteckt("1b1c:1b79", &da));
+    }
 
     #[test]
     fn leitung_nimmt_einstellungen_an_und_haelt_stoerer_aus() {

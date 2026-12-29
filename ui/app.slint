@@ -506,6 +506,7 @@ component Einstellungen inherits Seite {
 component Hilfe inherits Seite {
     titel: @tr("Treiber und Hilfe");
     unter: @tr("Was deine Geräte brauchen und welche Programme sich mit Community RGB in die Quere kommen");
+    if !Api.dienst: Einrichten { }
     Karte {
         titel: @tr("Treiber und Software");
         for t in Api.treiber: Zeile {
@@ -568,14 +569,15 @@ component Hilfe inherits Seite {
 
 component Beisteuern inherits Seite {
     property <Fehlt> f: Api.fehlt;
-    property <bool> da: Api.fehlende.length > 0;
+    // Ohne Dienst wird kein Gerät erkannt, dann hilft nur die Einrichtung
+    property <bool> da: Api.dienst && Api.fehlende.length > 0;
     // Schon eingebaute Geräte brauchen keine KI
     property <bool> bekannt: f.bekannt != "" && !f.trotzdem;
     property <bool> ki: da && !f.intern && !bekannt;
     titel: @tr("Gerät fehlt?");
     unter: @tr("Hier bringst du es Schritt für Schritt zum Leuchten. Programmieren musst du nicht.");
     if !Api.dienst: Einrichten { }
-    Karte {
+    if Api.dienst: Karte {
         titel: @tr("1. Wähle dein Gerät");
         if !root.da: Dim { text: @tr("Suche läuft …"); }
         for g[i] in Api.fehlende: Rectangle {
@@ -596,7 +598,7 @@ component Beisteuern inherits Seite {
             Button { icon: "\u{E72C}"; text: @tr("Neu suchen"); clicked => { Api.fehlt-suchen(); } }
         }
     }
-    if root.da && root.f.intern: Karte {
+    if root.da && root.f.intern && !root.bekannt: Karte {
         titel: @tr("2. Schau zuerst links in die Liste");
         Dim { text: @tr("Steht deine Grafikkarte, dein RAM oder dein Mainboard links unter \"Geräte\", ist es schon eingebaut. Öffne es dort und klicke auf \"Ausprobieren\". Dann bist du hier fertig."); wrap: word-wrap; }
     }
@@ -605,7 +607,7 @@ component Beisteuern inherits Seite {
         Dim { text: @tr("Gute Nachricht: Dieses Gerät ist schon eingebaut, es hat nur noch niemand getestet. Eine KI brauchst du nicht."); wrap: word-wrap; }
         Schritt { nr: 1; titel: @tr("Öffne das Gerät und klicke auf \"Ausprobieren\""); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Zum Gerät"); primary: true; enabled: Api.dienst; clicked => { Api.oeffne(root.f.bekannt); } } } }
         Schritt { nr: 2; titel: @tr("Stelle nacheinander Rot, Grün und Blau ein"); text: @tr("Leuchtet jedes Mal das ganze Gerät in der richtigen Farbe, ist alles gut."); }
-        Schritt { nr: 3; titel: @tr("Klappt es nicht?"); text: @tr("Eine KI kann den Fehler suchen. Schreib ihr genau, was du siehst."); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Mit KI weitermachen"); clicked => { Api.fehlt.trotzdem = true; } } } }
+        if !root.f.intern: Schritt { nr: 3; titel: @tr("Klappt es nicht?"); text: @tr("Eine KI kann den Fehler suchen. Schreib ihr genau, was du siehst."); HorizontalLayout { alignment: start; padding-top: 6px; Button { text: @tr("Mit KI weitermachen"); clicked => { Api.fehlt.trotzdem = true; } } } }
     }
     if root.ki: Karte {
         titel: @tr("2. Frage eine KI");
@@ -653,11 +655,11 @@ component Beisteuern inherits Seite {
     }
     if root.da: Karte {
         titel: root.ki ? @tr("4. Hilf den anderen") : @tr("3. Hilf den anderen");
-        Dim { text: root.f.intern ? @tr("Fehlt das Teil links, kann es nur ein Entwickler einbauen, denn falsche Befehle könnten dort Schaden anrichten. Schicke uns dafür die Kennungen aus deinem PC.")
+        Dim { text: root.f.intern && !root.bekannt ? @tr("Fehlt das Teil links, kann es nur ein Entwickler einbauen, denn falsche Befehle könnten dort Schaden anrichten. Schicke uns dafür die Kennungen aus deinem PC.")
             : @tr("Schick uns das Ergebnis, auch wenn alles klappt. Dann funktioniert das Gerät bald auch bei anderen."); wrap: word-wrap; }
         Schritt {
             nr: 1; titel: @tr("Speichere die Datei"); text: root.f.datei;
-            HorizontalLayout { alignment: start; padding-top: 6px; Button { icon: "\u{E74E}"; text: @tr("Datei speichern"); primary: root.f.intern; clicked => { Api.fehlt-speichern(); } } }
+            HorizontalLayout { alignment: start; padding-top: 6px; Button { icon: "\u{E74E}"; text: @tr("Datei speichern"); primary: root.f.intern && !root.bekannt; clicked => { Api.fehlt-speichern(); } } }
         }
         Schritt {
             nr: 2; titel: @tr("Schicke sie über GitHub"); text: @tr("Ziehe die Datei in das Formular und wähle aus, was passiert ist. Du brauchst ein kostenloses GitHub-Konto, und deine Meldung ist öffentlich.");

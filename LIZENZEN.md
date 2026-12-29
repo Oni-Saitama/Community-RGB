@@ -13,6 +13,7 @@ Bei jedem Gerät steht die Quelle zusätzlich in seiner Datei im Ordner `geraete
 | [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) | GPL-2.0-or-later | ASUS Aura, Corsair-RAM, Corsair-Tastaturen, MSI-Grafikkarten, NVIDIA- und AMD-Grafikkarten aller Marken, Intel Arc, RAM, Logitech, SteelSeries, HyperX und Mainboards von MSI, Gigabyte und ASRock jeweils mit Modell-Liste, Razer mit Modell-Liste, HID LampArray |
 | [OpenRazer](https://github.com/openrazer/openrazer) | GPL-2.0-or-later | Razer-Protokoll, Grundlage der OpenRGB-Fassung |
 | [OpenLinkHub](https://github.com/jurkovic-nikola/OpenLinkHub) | GPL-3.0 | Corsair-Tastaturen und -Mäuse |
+| [ckb-next](https://github.com/ckb-next/ckb-next) | GPL-2.0 | Neustart-Befehl der Corsair-Tastaturen (nur nachgeschlagen, kein Code übernommen) |
 | [HeadsetControl](https://github.com/Sapd/HeadsetControl) | GPL-3.0 | Akku-Abfrage der Headsets von SteelSeries, Corsair, HyperX und Logitech |
 | [Solaar](https://github.com/pwr-Solaar/Solaar) | GPL-2.0-or-later | Akku-Abfrage bei Logitech |
 | [mchose-hub](https://github.com/spa-skyson/mchose-hub) | MIT | Akku-Abfrage der MCHOSE-Headsets |

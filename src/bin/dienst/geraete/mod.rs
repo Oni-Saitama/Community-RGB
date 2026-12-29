@@ -180,6 +180,10 @@ impl Arbeiter {
     pub fn wecke(&self) {
         self.sage(|l| l.geweckt = true);
     }
+    /// Verwirft die Verbindung und baut sie neu auf, sobald das Gerät wieder da ist.
+    pub fn verbinde_neu(&self) {
+        self.sage(|l| l.neu_verbinden = true);
+    }
     pub fn schlaf_beginnt(&self) {
         self.sage(|l| (l.schlaeft, l.schlaf_fertig) = (true, false));
     }
