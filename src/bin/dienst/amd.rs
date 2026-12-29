@@ -69,7 +69,7 @@ unsafe extern "system" fn speicher(n: i32) -> *mut c_void {
 }
 
 /// "PCI\VEN_1002&DEV_73BF&SUBSYS_23261458&REV_C1" wird zu "1002:73bf/1458:2326".
-fn kennung(pnp: &str) -> Option<String> {
+pub fn kennung(pnp: &str) -> Option<String> {
     let pnp = pnp.to_lowercase();
     let nach = |was: &str, ab: usize| pnp.split_once(was)?.1.get(ab..ab + 4).map(str::to_string);
     Some(format!("{}:{}/{}:{}", nach("ven_", 0)?, nach("dev_", 0)?, nach("subsys_", 4)?, nach("subsys_", 0)?))

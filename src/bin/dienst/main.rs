@@ -31,8 +31,7 @@ fn main() {
         }
         // Nur nachsehen, was im PC steckt. Schreibt nichts an die Geräte
         Some("--geraete") => {
-            let karten: Vec<String> = nvidia::karten().into_iter().map(|k| k.pci).chain(amd::karten().into_iter().map(|k| k.pci)).collect();
-            let b = serde_json::json!({ "version": gemeinsam::VERSION, "mainboard": system::mainboard(), "board_hersteller": system::mainboard_hersteller(), "ram": system::ram(), "grafik": karten, "usb": hid::bericht() });
+            let b = serde_json::json!({ "version": gemeinsam::VERSION, "mainboard": system::mainboard(), "board_hersteller": system::mainboard_hersteller(), "ram": system::ram(), "grafik": system::karten(), "usb": hid::bericht() });
             println!("{b:#}");
         }
         Some("--tray") => tray::starte(),

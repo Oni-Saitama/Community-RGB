@@ -1111,8 +1111,11 @@ msgstr "Already supported, just try it (ID {})"
 msgid "Noch nicht eingebaut (Kennung {})"
 msgstr "Not supported yet (ID {})"
 
-msgid "Stecken fest im PC"
-msgstr "Built into the PC"
+msgid "Steckt fest im PC und fehlt in dieser Liste"
+msgstr "Built into the PC and missing from this list"
+
+msgid "Schon eingebaut, nur noch ausprobieren"
+msgstr "Already supported, just try it"
 
 msgid "Passt! Das Gerät ist hinzugefügt."
 msgstr "All good! The device has been added."

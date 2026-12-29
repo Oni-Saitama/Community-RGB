@@ -199,6 +199,10 @@ impl App {
         self.a.replace(neu);
         if neue_sprache {
             self.setze_sprache();
+            // Eingebaute Teile kennt die Liste erst, wenn der Dienst antwortet
+            if self.seite() == "beisteuern" {
+                beisteuern::suche(self);
+            }
         }
         self.faerbe();
         self.zeichne();

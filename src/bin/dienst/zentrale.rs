@@ -1,7 +1,7 @@
 //! Findet die Geräte, hält die Einstellungen, verteilt sie und beantwortet Anfragen der Oberfläche.
 use crate::geraete::{Arbeiter, altes_board, asus_aura, lampen, pruefe_eigenes, sperre};
 use crate::kanal::{Erg, Kanal, OHNE_ENDE};
-use crate::{amd, hid, nvidia, probe, system};
+use crate::{hid, probe, system};
 use gemeinsam::katalog;
 use gemeinsam::leitung;
 use gemeinsam::modell::*;
@@ -130,8 +130,8 @@ impl Zentrale {
             return;
         }
         let usb = hid::pfade();
-        let (board, ram, karten): (_, _, Vec<String>) = if alles {
-            (system::mainboard(), system::ram(), nvidia::karten().into_iter().map(|k| k.pci).chain(amd::karten().into_iter().map(|k| k.pci)).collect())
+        let (board, ram, karten) = if alles {
+            (system::mainboard(), system::ram(), system::karten())
         } else {
             Default::default()
         };

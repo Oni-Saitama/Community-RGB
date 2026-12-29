@@ -1,5 +1,7 @@
 //! Was im PC steckt, ohne etwas anzufassen: Mainboard, Prozessor und RAM-Riegel.
+use windows::Win32::Devices::DeviceAndDriverInstallation::*;
 use windows::Win32::System::SystemInformation::{GetSystemFirmwareTable, RSMB};
+use windows::core::w;
 use windows_registry::LOCAL_MACHINE;
 
 fn hardware(schluessel: &str, wert: &str) -> String {
@@ -16,6 +18,23 @@ pub fn mainboard_hersteller() -> String {
 
 pub fn intel() -> bool {
     hardware(r"CentralProcessor\0", "VendorIdentifier") == "GenuineIntel"
+}
+
+/// Kennungen der eingebauten Grafikkarten. Windows kennt sie schon, bevor der Grafiktreiber nach dem PC-Start antwortet.
+pub fn karten() -> Vec<String> {
+    // Geräteklasse "Grafikkarten"
+    let (klasse, was) = (w!("{4d36e968-e325-11ce-bfc1-08002be10318}"), CM_GETIDLIST_FILTER_CLASS | CM_GETIDLIST_FILTER_PRESENT);
+    let (mut n, mut puffer) = (0, vec![]);
+    unsafe {
+        if CM_Get_Device_ID_List_SizeW(&mut n, klasse, was) != CR_SUCCESS {
+            return vec![];
+        }
+        puffer.resize(n as usize, 0u16);
+        if CM_Get_Device_ID_ListW(klasse, &mut puffer, was) != CR_SUCCESS {
+            return vec![];
+        }
+    }
+    puffer.split(|c| *c == 0).filter_map(|p| crate::amd::kennung(&String::from_utf16_lossy(p))).collect()
 }
 
 /// Teilenummern der eingebauten RAM-Riegel, wie sie das BIOS meldet.
