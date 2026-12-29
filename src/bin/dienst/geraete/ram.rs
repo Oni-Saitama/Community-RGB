@@ -1,8 +1,9 @@
 //! RAM-Riegel vieler Marken. Jede Marke hat ihren eigenen Beleuchtungschip, die Befehle sind nach OpenRGB.
 //! Alles bleibt im Arbeitsspeicher der Chips, dauerhaft gespeichert wird nichts. Der Speicher mit den Riegeldaten (0x50 bis 0x57) wird höchstens gelesen.
+use super::ram_schutz::{self, Schutz};
 use super::{Arbeiter, Treiber};
 use crate::kanal::Erg;
-use crate::smbus::{Leitung, Smbus};
+use crate::smbus::Leitung;
 use gemeinsam::modell::*;
 use gemeinsam::rechner::Bild;
 use std::sync::Arc;
@@ -34,6 +35,7 @@ struct Riegel {
 struct Ram<L> {
     bus: L,
     riegel: Vec<Riegel>,
+    schutz: Schutz,
 }
 
 fn warte(ms: u64) {
@@ -47,18 +49,22 @@ fn crc8(daten: &[u8]) -> u8 {
     daten.iter().fold(0, |c, b| (0..8).fold(c ^ b, |c: u8, _| if c & 0x80 != 0 { c << 1 ^ 7 } else { c << 1 }))
 }
 
-/// Chips von ENE und ähnliche haben 16-Bit-Register hinter zwei Befehlen.
+/// Chips von ENE und ähnliche haben 16-Bit-Register hinter zwei Befehlen. Dazwischen darf kein anderes Programm ein Register wählen.
 fn waehle(bus: &impl Leitung, adr: u8, reg: u16) -> Erg<()> {
     bus.schreibe_wort(adr, 0x00, reg.to_be_bytes())
 }
 fn lies16(bus: &impl Leitung, adr: u8, reg: u16) -> Option<u8> {
-    waehle(bus, adr, reg).ok()?;
-    bus.lies(adr, 0x81)
+    bus.am_stueck(|| {
+        waehle(bus, adr, reg)?;
+        Ok(bus.lies(adr, 0x81))
+    }).ok()?
 }
 fn schreibe16(bus: &impl Leitung, adr: u8, reg: u16, werte: &[u8]) -> Erg<()> {
-    waehle(bus, adr, reg)?;
-    // Mehrere Werte am Stück nur als Block, dabei zählt der Chip selbst weiter
-    if let [w] = werte { bus.schreibe(adr, 0x01, *w) } else { bus.schreibe_block(adr, 0x03, werte) }
+    bus.am_stueck(|| {
+        waehle(bus, adr, reg)?;
+        // Mehrere Werte am Stück nur als Block, dabei zählt der Chip selbst weiter
+        if let [w] = werte { bus.schreibe(adr, 0x01, *w) } else { bus.schreibe_block(adr, 0x03, werte) }
+    })
 }
 fn text(bus: &impl Leitung, adr: u8, reg: u16) -> String {
     (0..16).map_while(|i| lies16(bus, adr, reg + i).filter(u8::is_ascii_graphic)).map(char::from).collect()
@@ -108,14 +114,27 @@ fn corsair(bus: &impl Leitung) -> Erg<Vec<Riegel>> {
 // 0x4F fehlt hier, dort kann der Chip eines ASUS-Mainboards sitzen
 const ENE_FREI: [u8; 15] = [0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x78, 0x66, 0x67, 0x39, 0x3A, 0x3B, 0x3C, 0x3D];
 
-fn ene(bus: &impl Leitung) -> Erg<Vec<Riegel>> {
-    let da = |adr| bus.antwortet(adr) && (0..16).all(|i| bus.lies(adr, 0xA0 + i) == Some(i));
-    verteile(bus, 0x77, &ENE_FREI, da, |platz, adr| {
+fn ist_ene(bus: &impl Leitung, adr: u8) -> bool {
+    bus.antwortet(adr) && (0..16).all(|i| bus.lies(adr, 0xA0 + i) == Some(i))
+}
+
+fn ene_ddr4(bus: &impl Leitung) -> Erg<Vec<Riegel>> {
+    verteile(bus, 0x77, &ENE_FREI, |adr| ist_ene(bus, adr), |platz, adr| {
         schreibe16(bus, 0x77, 0x80F8, &[platz])?;
         schreibe16(bus, 0x77, 0x80F9, &[adr])
     })?;
+    ene(bus, ENE_FREI.into_iter().chain([0x77]))
+}
+
+/// DDR5-Riegel haben ab dem Einschalten feste Adressen, verteilt wird deshalb nichts. Andere Adressen bleiben unberührt:
+/// Schon das Abfragen kann dort den PC anhalten, siehe https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/4934
+fn ene_ddr5(bus: &impl Leitung) -> Erg<Vec<Riegel>> {
+    ene(bus, 0x70..=0x77)
+}
+
+fn ene(bus: &impl Leitung, adressen: impl Iterator<Item = u8>) -> Erg<Vec<Riegel>> {
     let mut gefunden = vec![];
-    for adr in ENE_FREI.into_iter().chain([0x77]).filter(|a| da(*a)) {
+    for adr in adressen.filter(|a| ist_ene(bus, *a)) {
         // Crucial verwendet einen Chip, der sich genauso meldet, aber andere Befehle hat
         if text(bus, adr, 0x1030) == "Micron" {
             continue;
@@ -127,10 +146,13 @@ fn ene(bus: &impl Leitung) -> Erg<Vec<Riegel>> {
             n => return Err(format!("Unbekannter Beleuchtungschip {n}")),
         };
         let Some(leds @ 1..) = lies16(bus, adr, 0x1C02).filter(|n| *n <= platz) else { continue };
-        for (reg, wert) in [(0x8021, 1), (0x80A0, 1), (0x8020, 1), (0x80A0, 1)] {
-            schreibe16(bus, adr, reg, &[wert])?;
-        }
         gefunden.push(Riegel { adr, chip: Ene(farben), zuletzt: vec![None; leds as usize] });
+    }
+    // Erst umschalten, wenn alle Riegel erkannt sind. Ein unbekannter bricht vorher ab
+    for r in &gefunden {
+        for (reg, wert) in [(0x8021, 1), (0x80A0, 1), (0x8020, 1), (0x80A0, 1)] {
+            schreibe16(bus, r.adr, reg, &[wert])?;
+        }
     }
     Ok(gefunden)
 }
@@ -195,10 +217,11 @@ fn oeffne_chips<L: Leitung>(bus: L, variante: &str) -> Erg<Ram<L>> {
     let fest = |adr, chip, leds| Riegel { adr, chip, zuletzt: vec![None; leds] };
     let riegel = match variante {
         "corsair" => corsair(&bus)?,
-        "ene" => ene(&bus)?,
+        "ene" => ene_ddr4(&bus)?,
+        "ene-ddr5" => ene_ddr5(&bus)?,
         // Dieselbe Marke hat zwei verschiedene Chips
         "ene-xtreem" => match xtreem(&bus)? {
-            r if r.is_empty() => ene(&bus)?,
+            r if r.is_empty() => ene_ddr4(&bus)?,
             r => r,
         },
         "crucial" => crucial(&bus)?,
@@ -225,7 +248,7 @@ fn oeffne_chips<L: Leitung>(bus: L, variante: &str) -> Erg<Ram<L>> {
     if riegel.is_empty() {
         return Err("Kein Beleuchtungschip gefunden. Wahrscheinlich hat dieser RAM kein Licht".into());
     }
-    Ok(Ram { bus, riegel })
+    Ok(Ram { bus, riegel, schutz: Schutz::default() })
 }
 
 /// Patriot schickt drei Werte in zwei Befehlen.
@@ -243,7 +266,9 @@ fn gigabyte(led: usize, f: Rgb) -> [u8; 32] {
 }
 
 pub fn oeffne(a: &Arc<Arbeiter>) -> Erg<Box<dyn Treiber>> {
-    let r = oeffne_chips(Smbus::ram()?, &a.eintrag.variante)?;
+    let (bus, schutz) = ram_schutz::oeffne()?;
+    let r = Ram { schutz, ..oeffne_chips(bus, &a.eintrag.variante)? };
+    r.schutz.vergleiche(&r.bus)?;
     a.melde(|i| i.kann = Kann { licht: true, ebenen: true, ..Default::default() });
     Ok(Box::new(r))
 }
@@ -314,6 +339,7 @@ impl<L: Leitung + Send> Treiber for Ram<L> {
     }
 
     fn zeige(&mut self, b: &Bild) -> Erg<()> {
+        self.schutz.vor_bild()?;
         let n = self.riegel.len();
         for i in 0..n {
             let leds = self.riegel[i].zuletzt.len();
@@ -324,7 +350,7 @@ impl<L: Leitung + Send> Treiber for Ram<L> {
                 self.riegel[i].zuletzt = farben.into_iter().map(Some).collect();
             }
         }
-        Ok(())
+        self.schutz.nach_bild(&self.bus)
     }
 }
 
@@ -341,7 +367,7 @@ mod tests {
 
     #[test]
     fn ohne_passenden_chip_wird_nichts_geschrieben() {
-        for v in ["corsair", "ene", "ene-xtreem", "crucial", "fury-ddr4", "fury-ddr5", "hyperx", "viper", "viper-steel", "gigabyte"] {
+        for v in ["corsair", "ene", "ene-ddr5", "ene-xtreem", "crucial", "fury-ddr4", "fury-ddr5", "hyperx", "viper", "viper-steel", "gigabyte"] {
             // Nur der Speicher mit den Riegeldaten und ein Temperaturfühler antworten
             let bus = Nachbau::default();
             for adr in [0x50, 0x52, 0x18, 0x1A] {
@@ -383,6 +409,44 @@ mod tests {
         assert_eq!(p[2..4], [(0x70, 0, vec![0x80, 0x03]), (0x70, 3, vec![1, 3, 2])]);
         assert_eq!(p.len(), 20);
         assert!(p.iter().all(|p| p.0 == 0x70 || p.0 == 0x71));
+    }
+
+    #[test]
+    fn ddr5_spricht_nur_die_festen_adressen_an() {
+        let bus = Nachbau::default();
+        // Zwei Riegel, dazu ein gleicher Chip außerhalb des Bereichs und der Speicher mit den Riegeldaten
+        for adr in [0x71, 0x73, 0x78] {
+            bus.setze(adr, 0xA0, &std::array::from_fn::<u8, 16, _>(|i| i as u8));
+            bus.namen.borrow_mut().insert(adr, ("AUDA0-E6K5-0101".into(), 8));
+        }
+        bus.setze(0x51, 0, &[0; 256]);
+        let gefragt = bus.gefragt.clone();
+        let mut r = oeffne_chips(bus, "ene-ddr5").unwrap();
+        assert_eq!(r.riegel.iter().map(|r| (r.adr, r.chip, r.zuletzt.len())).collect::<Vec<_>>(), [(0x71, Ene(0x8100), 8), (0x73, Ene(0x8100), 8)]);
+        assert!(r.bus.protokoll.borrow().iter().all(|p| p.0 == 0x71 || p.0 == 0x73));
+        assert!(!zeige(&mut r, rgb(1, 2, 3)).is_empty());
+        assert_eq!(gefragt.borrow().iter().copied().collect::<Vec<_>>(), (0x70..=0x77).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn unbekannter_chip_bricht_vor_dem_umschalten_ab() {
+        let bus = Nachbau::default();
+        for (adr, name) in [(0x71, "AUDA0-E6K5-0101"), (0x73, "FREMD-0001")] {
+            bus.setze(adr, 0xA0, &std::array::from_fn::<u8, 16, _>(|i| i as u8));
+            bus.namen.borrow_mut().insert(adr, (name.into(), 8));
+        }
+        let protokoll = bus.protokoll.clone();
+        assert!(oeffne_chips(bus, "ene-ddr5").is_err_and(|f| f.contains("FREMD-0001")));
+        // Befehl 0 wählt nur das Register zum Lesen, verändert wird nichts
+        assert!(protokoll.borrow().iter().all(|p| p.1 == 0));
+    }
+
+    #[test]
+    fn ddr5_ist_im_katalog_richtig_eingetragen() {
+        for e in gemeinsam::katalog::alle().iter().filter(|e| e.treiber == "ram") {
+            let ddr5 = e.ram.as_deref().is_some_and(|r| ["F5-", "AX5U", "KD5", "TEAMGROUP-UD5"].contains(&r));
+            assert_eq!(e.variante == "ene-ddr5", ddr5, "{}", e.id);
+        }
     }
 
     #[test]

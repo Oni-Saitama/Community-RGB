@@ -16,6 +16,7 @@ mod mchose_headset;
 mod msi_board;
 mod msi_gpu;
 mod ram;
+mod ram_schutz;
 mod razer;
 
 use crate::kanal::Erg;

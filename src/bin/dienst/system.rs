@@ -20,25 +20,43 @@ pub fn intel() -> bool {
 
 /// Teilenummern der eingebauten RAM-Riegel, wie sie das BIOS meldet.
 pub fn ram() -> Vec<String> {
+    teilenummern(&smbios())
+}
+
+/// Die Art jedes eingebauten RAM-Riegels als Nummer aus SMBIOS: 0x1A = DDR4, 0x22 = DDR5.
+pub fn ram_arten() -> Vec<u8> {
+    arten(&smbios())
+}
+
+fn smbios() -> Vec<u8> {
     unsafe {
         let n = GetSystemFirmwareTable(RSMB, 0, None);
         let mut b = vec![0; n as usize];
         GetSystemFirmwareTable(RSMB, 0, Some(&mut b));
-        teilenummern(b.get(8..).unwrap_or_default())
+        b.get(8..).unwrap_or_default().to_vec()
     }
 }
 
+fn teilenummern(t: &[u8]) -> Vec<String> {
+    // Byte 0x1A nennt die Nummer des Textes mit der Teilenummer
+    speicherplaetze(t).into_iter().filter(|(fest, _)| fest.len() > 0x1A && fest[0x1A] > 0)
+        .filter_map(|(fest, texte)| texte.split(|c| *c == 0).nth(fest[0x1A] as usize - 1)).map(|s| String::from_utf8_lossy(s).trim().to_string()).collect()
+}
+
+fn arten(t: &[u8]) -> Vec<u8> {
+    // Bytes 0x0C und 0x0D sind die Größe, bei einem leeren Platz 0. Byte 0x12 ist die Art
+    speicherplaetze(t).into_iter().filter(|(fest, _)| fest.len() > 0x12 && fest[0x0C..0x0E] != [0, 0]).map(|(fest, _)| fest[0x12]).collect()
+}
+
 /// SMBIOS: Jeder Eintrag hat einen festen Teil (Byte 1 = Länge) und danach Texte, die mit zwei Nullen enden.
-fn teilenummern(mut t: &[u8]) -> Vec<String> {
+/// Eintrag 17 ist ein Speicherplatz.
+fn speicherplaetze(mut t: &[u8]) -> Vec<(&[u8], &[u8])> {
     let mut liste = vec![];
     while t.len() > 4 && t[1] as usize >= 4 && t.len() > t[1] as usize {
         let (fest, rest) = t.split_at(t[1] as usize);
         let Some(ende) = rest.windows(2).position(|w| w == [0, 0]) else { break };
-        // Eintrag 17 ist ein Speicherplatz, Byte 0x1A nennt die Nummer des Textes mit der Teilenummer
-        if fest[0] == 17 && fest.len() > 0x1A && fest[0x1A] > 0 {
-            if let Some(s) = rest[..ende].split(|c| *c == 0).nth(fest[0x1A] as usize - 1) {
-                liste.push(String::from_utf8_lossy(s).trim().to_string());
-            }
+        if fest[0] == 17 {
+            liste.push((fest, &rest[..ende]));
         }
         t = &rest[ende + 2..];
     }
@@ -58,6 +76,21 @@ mod tests {
         // Abgeschnittene Tabellen dürfen nichts kaputt machen
         for n in 0..t.len() {
             super::teilenummern(&t[..n]);
+        }
+    }
+
+    #[test]
+    fn liest_die_art_nur_von_belegten_plaetzen() {
+        let platz = |groesse: u8, art: u8| {
+            let mut p = vec![0u8; 0x1B];
+            (p[0], p[1], p[0x0D], p[0x12]) = (17, 0x1B, groesse, art);
+            p.extend([0, 0]);
+            p
+        };
+        let t = [platz(0, 2), platz(0x80, 0x22), platz(0, 2), platz(0x80, 0x22)].concat();
+        assert_eq!(super::arten(&t), [0x22, 0x22]);
+        for n in 0..t.len() {
+            super::arten(&t[..n]);
         }
     }
 }
