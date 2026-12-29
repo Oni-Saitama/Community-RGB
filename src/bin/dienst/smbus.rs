@@ -28,7 +28,7 @@ const AMD: &[u8] = include_bytes!("../../../module/SmbusPIIX4.bin");
 pub const NCT6793: &[u8] = include_bytes!("../../../module/SmbusNCT6793.bin");
 
 impl Smbus {
-    /// Die Leitung, an der die RAM-Riegel hängen.
+    /// Die Leitung, an der die RAM-Riegel hängen. Treiber nehmen `ram_schutz::oeffne`, das prüft vorher.
     pub fn ram() -> Erg<Smbus> {
         if system::intel() { Smbus::oeffne(INTEL) } else { Smbus::amd(0) }
     }
@@ -48,6 +48,11 @@ impl Smbus {
             Some(0) => Ok(bus),
             _ => Err("SMBus-Anschluss nicht erreichbar".into()),
         }
+    }
+
+    /// Können andere Programme von der Leitung ferngehalten werden?
+    pub fn hat_sperre(&self) -> bool {
+        self.sperre.is_some()
     }
 
     /// Nur ein Programm darf gleichzeitig auf die Leitung. None, wenn sie belegt bleibt.
@@ -120,6 +125,10 @@ pub trait Leitung {
     fn schreibe_wort(&self, adr: u8, reg: u8, wert: [u8; 2]) -> Erg<()>;
     /// 1 bis 32 Bytes
     fn schreibe_block(&self, adr: u8, reg: u8, werte: &[u8]) -> Erg<()>;
+    /// Mehrere Schritte, zwischen denen kein anderes Programm auf die Leitung darf.
+    fn am_stueck<T>(&self, f: impl FnOnce() -> Erg<T>) -> Erg<T> {
+        f()
+    }
 }
 
 impl Smbus {
@@ -157,6 +166,15 @@ impl Leitung for Smbus {
     fn schreibe_block(&self, adr: u8, reg: u8, werte: &[u8]) -> Erg<()> {
         self.sende(adr, reg, 5, &[&[werte.len() as u8], werte].concat())
     }
+    fn am_stueck<T>(&self, f: impl FnOnce() -> Erg<T>) -> Erg<T> {
+        let mut ergebnis = Err("SMBus-Fehler".into());
+        // Derselbe Faden darf die Sperre mehrfach nehmen, die einzelnen Schritte laufen also normal
+        self.gesperrt(|| {
+            ergebnis = f();
+            0
+        });
+        ergebnis
+    }
 }
 
 /// Eine nachgebaute Leitung: antwortet nur dort, wo ein Test Register angelegt hat, und schreibt alles mit.
@@ -173,6 +191,8 @@ pub struct Nachbau {
     /// So viele Riegel warten noch auf der gemeinsamen Adresse 0x77
     pub riegel: std::cell::Cell<u8>,
     gewaehlt: std::cell::Cell<u16>,
+    /// Jede Adresse, die angesprochen wurde, auch nur zum Lesen
+    pub gefragt: std::rc::Rc<std::cell::RefCell<std::collections::BTreeSet<u8>>>,
 }
 
 #[cfg(test)]
@@ -192,9 +212,11 @@ impl Nachbau {
 #[cfg(test)]
 impl Leitung for Nachbau {
     fn antwortet(&self, adr: u8) -> bool {
+        self.gefragt.borrow_mut().insert(adr);
         self.register.borrow().keys().any(|k| k.0 == adr) || self.bloecke.borrow().keys().any(|k| k.0 == adr)
     }
     fn lies(&self, adr: u8, reg: u8) -> Option<u8> {
+        self.gefragt.borrow_mut().insert(adr);
         if let Some(r) = self.reihe.borrow_mut().get_mut(&(adr, reg)) {
             return r.pop_front();
         }
@@ -212,9 +234,11 @@ impl Leitung for Nachbau {
         Some([self.lies(adr, reg)?, self.lies(adr, reg + 1)?])
     }
     fn lies_block(&self, adr: u8, reg: u8) -> Option<Vec<u8>> {
+        self.gefragt.borrow_mut().insert(adr);
         self.bloecke.borrow().get(&(adr, reg)).cloned()
     }
     fn schreibe(&self, adr: u8, reg: u8, wert: u8) -> Erg<()> {
+        self.gefragt.borrow_mut().insert(adr);
         // Ein Riegel zieht auf seine neue Adresse um
         if (adr, reg, self.gewaehlt.get()) == (0x77, 1, 0x80F9) && self.riegel.get() > 0 {
             self.setze(wert >> 1, 0xA0, &std::array::from_fn::<u8, 16, _>(|i| i as u8));

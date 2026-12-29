@@ -2,6 +2,7 @@
 pub mod katalog;
 pub mod leitung;
 pub mod modell;
+pub mod prozesse;
 pub mod rechner;
 pub mod sprache;
 

@@ -1158,3 +1158,33 @@ msgstr "Drag the file into the form and choose what happened. You need a free Gi
 
 msgid "Formular öffnen"
 msgstr "Open the form"
+
+msgid "Aus Sicherheitsgründen gesperrt: Andere Programme lassen sich nicht vom RAM fernhalten. Starte den PC neu"
+msgstr "Locked for safety: Other programs cannot be kept away from the RAM. Restart the PC"
+
+msgid "Aus Sicherheitsgründen gesperrt: Der PC verrät nicht eindeutig, welcher RAM eingebaut ist"
+msgstr "Locked for safety: The PC does not clearly report which RAM is installed"
+
+msgid "Aus Sicherheitsgründen gesperrt: Die laufenden Programme lassen sich nicht prüfen"
+msgstr "Locked for safety: The running programs cannot be checked"
+
+msgid "Aus Sicherheitsgründen gesperrt: {} läuft und greift vielleicht auch auf den RAM zu. Beende es ganz, auch seinen Autostart. Danach geht es hier von selbst weiter"
+msgstr "Locked for safety: {} is running and may also access the RAM. Close it completely, including its autostart. This will then continue by itself"
+
+msgid "Aus Sicherheitsgründen gesperrt: Der RAM antwortet nicht zuverlässig. Es wurde nichts verändert"
+msgstr "Locked for safety: The RAM does not respond reliably. Nothing was changed"
+
+msgid "Aus Sicherheitsgründen gesperrt: Ein anderes Programm hat den RAM verstellt. Fahre den PC ganz herunter, statt ihn neu zu starten. Community RGB hat nichts verändert"
+msgstr "Locked for safety: Another program has changed the state of the RAM. Shut the PC down completely instead of restarting it. Community RGB changed nothing"
+
+msgid "Aus Sicherheitsgründen gesperrt: Nicht jeder RAM-Riegel hat sich richtig gemeldet. Es wurde nichts verändert"
+msgstr "Locked for safety: Not every RAM module identified itself correctly. Nothing was changed"
+
+msgid "Aus Sicherheitsgründen gesperrt: Bei diesem RAM sind wichtige Daten nicht schreibgeschützt. Ein Fehler könnte ihn unbrauchbar machen. Es wurde nichts verändert"
+msgstr "Locked for safety: Important data on this RAM is not write-protected. A fault could make it unusable. Nothing was changed"
+
+msgid "Sofort angehalten: Der RAM verhält sich anders als vorher. Speichere deine Arbeit und fahre den PC ganz herunter, statt ihn neu zu starten. Benutze die RAM-Beleuchtung hier nicht mehr"
+msgstr "Stopped immediately: The RAM behaves differently than before. Save your work and shut the PC down completely instead of restarting it. Do not use the RAM lighting here again"
+
+msgid "Dauerhaft gesperrt: Bei einem früheren Versuch hat sich am RAM etwas Unerwartetes geändert. Community RGB schickt ihm nichts mehr"
+msgstr "Locked permanently: During an earlier attempt something unexpected changed in the RAM. Community RGB no longer sends anything to it"

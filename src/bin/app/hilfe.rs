@@ -1,11 +1,7 @@
 //! Welche Programme sich mit Community RGB in die Quere kommen und welche Treiber fehlen.
-use gemeinsam::katalog;
+use gemeinsam::{katalog, prozesse};
 use std::path::Path;
 use windows::Win32::Graphics::Gdi::{DISPLAY_DEVICEW, EnumDisplayDevicesW};
-use windows::Win32::Foundation::CloseHandle;
-use windows::Win32::System::ProcessStatus::EnumProcesses;
-use windows::Win32::System::Threading::{OpenProcess, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION, QueryFullProcessImageNameW};
-use windows::core::PWSTR;
 use windows_registry::{CURRENT_USER, LOCAL_MACHINE};
 
 pub struct Programm {
@@ -135,7 +131,7 @@ pub fn braucht_pawnio(geraete: Option<&[String]>, board: &str) -> Bedarf {
 /// Liest nur, dauert aber einen Moment und läuft deshalb in einem eigenen Faden.
 pub fn suche() -> Fund {
     let apps = installierte();
-    let prozesse = prozesse();
+    let prozesse = prozesse::laufende();
     let da = PROGRAMME.iter().map(|p| {
         p.name == DYNAMISCH && CURRENT_USER.open(r"Software\Microsoft\Lighting").and_then(|k| k.get_u32("AmbientLightingEnabled")).is_ok_and(|v| v != 0)
             || apps.iter().any(|(n, _)| p.suche.iter().any(|s| n.contains(s)))
@@ -172,24 +168,6 @@ fn installierte() -> Vec<(String, String)> {
         liste.extend(k.keys().into_iter().flatten().map(|n| (n.to_lowercase(), String::new())));
     }
     liste
-}
-
-fn prozesse() -> Vec<String> {
-    let mut pids = vec![0u32; 8192];
-    let mut n = 0;
-    unsafe {
-        if EnumProcesses(pids.as_mut_ptr(), (pids.len() * 4) as u32, &mut n).is_err() {
-            return vec![];
-        }
-        pids.into_iter().take(n as usize / 4).filter_map(|pid| {
-            let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
-            let mut b = [0u16; 1024];
-            let mut l = b.len() as u32;
-            let ok = QueryFullProcessImageNameW(h, PROCESS_NAME_WIN32, PWSTR(b.as_mut_ptr()), &mut l).is_ok();
-            let _ = CloseHandle(h);
-            ok.then(|| String::from_utf16_lossy(&b[..l as usize]).rsplit('\\').next().unwrap_or_default().to_lowercase())
-        }).collect()
-    }
 }
 
 /// Was der Nutzer mit einem Programm tun sollte. `eigene`: Hersteller der Geräte, die Community RGB steuert.
